@@ -348,3 +348,80 @@ html.anfrage-offen { overflow: hidden; }
   .fuss__einladung { flex-direction: column; align-items: start; }
   .fuss__raster { grid-template-columns: 1fr; }
 }
+
+/* =================== WOW: Seite eins blättert in 3D um =================== */
+/* --p (0…1) setzt seite.js beim Scrollen. Bewegt wird nur transform/opacity → läuft auf der Grafikkarte. */
+.blatt { --p: 0; position: relative; height: 240vh; background: var(--petrol); }
+.blatt__buehne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 3200px; perspective-origin: 0% 50%; }
+.seite-nr { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.3rem; color: var(--grau); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.seite-nr::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+.seite-nr--hell { color: var(--orange); }
+
+/* Seite zwei */
+.seite-zwei { position: absolute; inset: 0; display: flex; align-items: center; color: var(--hell); --ecke-grund: var(--petrol);
+  background: radial-gradient(55% 70% at 82% 35%, rgba(239, 158, 57, .16), transparent 70%), var(--petrol); }
+.seite-zwei__raster { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-top: 64px; }
+.seite-zwei__text { display: grid; justify-items: start; gap: 1.5rem; }
+.seite-zwei__text .seite-nr { margin-bottom: 0; }
+.seite-zwei h1 { max-width: 12ch; font-size: clamp(2.8rem, 5.6vw, 5.6rem); line-height: .95; letter-spacing: -.055em; isolation: isolate; }
+.seite-zwei__lead { max-width: 42ch; color: var(--hell-2); font-size: clamp(1.02rem, 1.25vw, 1.15rem); }
+.knopf--hellrand { background: transparent; color: var(--hell); box-shadow: inset 0 0 0 1.5px var(--linie-hell); }
+.knopf--hellrand:hover { box-shadow: inset 0 0 0 1.5px var(--hell); }
+.beweis--hell { color: var(--hell); }
+.beweis--hell small { color: var(--hell-2); }
+.beweis--hell .beweis__koepfe img { box-shadow: 0 0 0 2px var(--petrol); }
+.faecher { position: relative; height: min(62vh, 540px); transform: translateY(calc((1 - var(--p)) * 60px)) rotate(calc((1 - var(--p)) * 3deg)); }
+.faecher__blatt { position: absolute; margin: 0; width: 74%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: #F4F2ED; box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .75); }
+.faecher__blatt img { width: 100%; height: auto; }
+.faecher__blatt--3 { right: 0; top: 0; transform: rotate(6deg); opacity: .6; }
+.faecher__blatt--2 { right: 8%; top: 12%; transform: rotate(2deg); opacity: .85; }
+.faecher__blatt--1 { right: 16%; top: 26%; transform: rotate(-3deg); }
+.faecher__ich { position: absolute; left: 0; bottom: 0; width: 32%; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border-radius: 18px; box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .75); }
+.faecher__ich figcaption { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 6px 10px; border-radius: 10px; background: var(--karte); color: var(--tinte); font-size: .78rem; font-weight: 700; text-align: center; }
+.faecher__ich .foto-platz span { font-size: .72rem; }
+.seite-zwei__schatten { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5, 9, 10, .7), rgba(5, 9, 10, .25) 55%, rgba(5, 9, 10, .1)); opacity: calc(1 - var(--p)); }
+
+/* Seite eins (das Blatt) */
+.seite-eins { position: absolute; inset: 0; z-index: 2; transform-origin: 0 50%; transform-style: preserve-3d; transform: rotateY(calc(var(--p) * -96deg)); will-change: transform; }
+.blatt.ist-umgeblaettert .seite-eins { visibility: hidden; }
+.seite-eins__vorne, .seite-eins__hinten { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.seite-eins__vorne { display: flex; align-items: center; background: radial-gradient(90% 80% at 0% 0%, #F8F9F6, transparent 60%), repeating-linear-gradient(0deg, rgba(18, 26, 27, .035) 0 1px, transparent 1px 38px), var(--papier); box-shadow: inset -1px 0 0 var(--linie); }
+.seite-eins__inhalt { padding-top: 64px; }
+.seite-eins__titel { max-width: 11ch; font-size: clamp(3.2rem, 8vw, 8rem); font-weight: 600; letter-spacing: -.055em; line-height: .93; isolation: isolate; }
+.seite-eins__lead { max-width: 38ch; margin-top: 1.6rem; color: var(--grau); font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.seite-eins__hinweis { display: flex; align-items: center; gap: .6rem; margin-top: 2.4rem; color: var(--grau-2); font-size: .9rem; font-weight: 700; }
+.seite-eins__hinweis span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--linie-2); color: var(--tinte); }
+.seite-eins__licht { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent 30%, rgba(18, 26, 27, .32)); opacity: calc(var(--p) * 1.4); }
+.seite-eins__hinten { transform: rotateY(180deg); display: grid; place-items: center; background: linear-gradient(270deg, #D6DDD8, #ECEFEC 70%); }
+.seite-eins__hinten span { color: rgba(18, 26, 27, .09); font-size: clamp(5rem, 18vw, 16rem); font-weight: 800; letter-spacing: -.07em; }
+.seite-eins__hinten b { color: rgba(239, 158, 57, .3); font-weight: 800; }
+/* Eselsohr unten rechts = Griff zum Umblättern (orange Klappe, darunter blitzt Seite zwei durch) */
+.seite-eins__ecke { position: absolute; right: 0; bottom: 0; width: clamp(96px, 11vw, 160px); aspect-ratio: 1; padding: 0; border: 0; cursor: pointer; transform-origin: 100% 100%;
+  background: linear-gradient(315deg, var(--petrol) 0 49.5%, var(--orange) 50% 100%); border-top-left-radius: 22px; box-shadow: -12px -12px 26px -14px rgba(18, 26, 27, .45); transition: transform .5s var(--ease); }
+.seite-eins__ecke span { position: absolute; left: 18%; top: 30%; color: var(--tinte); font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-45deg); }
+.seite-eins__ecke:hover, .seite-eins__ecke:focus-visible { transform: scale(1.18); }
+.js .seite-eins__ecke { animation: zupfen 1.4s var(--ease) 1.2s 2; }
+@keyframes zupfen { 40% { transform: scale(1.22); } }
+
+@media (max-width: 700px) {
+  .blatt { height: 210vh; }
+  .seite-zwei { align-items: flex-start; }
+  .seite-zwei__raster { grid-template-columns: 1fr; gap: 1.2rem; padding-top: 82px; }
+  .faecher { order: -1; height: 26svh; }
+  .faecher__blatt { width: 70%; }
+  .faecher__ich { display: none; }
+  .seite-zwei h1 { font-size: clamp(2.3rem, 10vw, 2.9rem); }
+  .seite-zwei__text { gap: 1.1rem; }
+  .seite-zwei__lead { font-size: .98rem; }
+  .seite-zwei .beweis { display: none; }
+  .seite-eins__titel { font-size: clamp(2.9rem, 14vw, 4rem); }
+  .seite-eins__ecke span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blatt { height: auto; }
+  .blatt__buehne { position: relative; height: auto; }
+  .seite-eins { display: none; }
+  .seite-zwei { position: relative; min-height: 100svh; }
+  .faecher { transform: none; }
+  .seite-zwei__schatten { display: none; }
+}

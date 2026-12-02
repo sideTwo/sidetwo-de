@@ -8,7 +8,7 @@
 <meta name="description" content="sideTwo baut Webseiten, Automatisierungen und KI-Werkzeuge für Handwerk und Betriebe aus der Region. Bilal Altuntas, Bürstadt.">
 <meta name="theme-color" content="#F2F4F1">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/stil.css?v=1">
+<link rel="stylesheet" href="assets/stil.css?v=3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -42,28 +42,51 @@
 
 <main id="inhalt">
 
-<!-- ============ HERO ============ -->
-<section class="hero" aria-labelledby="hero-titel">
-  <div class="rahmen">
-    <p class="hero__zeile"><span>Bilal Altuntas</span><span>Webseiten · Automatisierung · KI</span><span>Bürstadt, Rhein-Neckar</span></p>
-    <h1 id="hero-titel">Webseiten, die für euren Betrieb <span class="wort-akzent">arbeiten.</span></h1>
-    <div class="hero__unten">
-      <div class="hero__links">
-        <p class="hero__lead">sideTwo baut Webseiten, Automatisierungen und KI-Werkzeuge für Handwerk und Betriebe aus der Region. Geplant, gestaltet und umgesetzt von einer Person.</p>
-        <div class="hero__knoepfe">
-          <a class="knopf knopf--orange" href="#kontakt" data-anfrage-oeffnen data-magnet>Projekt anfragen <span aria-hidden="true">→</span></a>
-          <a class="knopf knopf--rand" href="#arbeiten" data-magnet>Arbeiten ansehen</a>
+<!-- ============ HERO: Seite eins blättert um, Seite zwei kommt zum Vorschein ============ -->
+<section class="blatt" aria-labelledby="hero-titel">
+  <div class="blatt__buehne">
+
+    <!-- Seite zwei: die digitale (liegt unter dem Blatt) -->
+    <div class="seite-zwei">
+      <div class="rahmen seite-zwei__raster">
+        <div class="seite-zwei__text">
+          <p class="seite-nr seite-nr--hell">Seite 02 · die digitale</p>
+          <h1 id="hero-titel">Seite zwei ist eure digitale. <span class="wort-akzent">Die baue ich.</span></h1>
+          <p class="seite-zwei__lead">Webseiten, Automatisierung und KI für Betriebe aus der Region. Geplant, gestaltet und umgesetzt von Bilal Altuntas in Bürstadt.</p>
+          <div class="hero__knoepfe">
+            <a class="knopf knopf--orange" href="#kontakt" data-anfrage-oeffnen data-magnet>Projekt anfragen <span aria-hidden="true">→</span></a>
+            <a class="knopf knopf--hellrand" href="#arbeiten" data-magnet>Arbeiten ansehen</a>
+          </div>
+          <a class="beweis beweis--hell" href="https://www.google.com/maps/place//@49.6515694,8.5341134,11z/data=!3m1!4b1!4m3!3m2!1s0x4797d583f252c585:0x99f69071120f77d7!12e1" target="_blank" rel="noopener">
+            <span class="beweis__koepfe" aria-hidden="true"><img src="assets/img/stimmen/nurettin-sogukcesme.png" alt="" width="32" height="32"><img src="assets/img/stimmen/google-review-gent-karaxha.png" alt="" width="32" height="32"><img src="assets/img/stimmen/google-review-waveboy.png" alt="" width="32" height="32"></span>
+            <span><strong>5,0</strong> <span class="sterne" aria-hidden="true">★★★★★</span><br><small>Bewertungen auf Google ↗</small></span>
+          </a>
         </div>
-        <a class="beweis" href="https://www.google.com/maps/place//@49.6515694,8.5341134,11z/data=!3m1!4b1!4m3!3m2!1s0x4797d583f252c585:0x99f69071120f77d7!12e1" target="_blank" rel="noopener">
-          <span class="beweis__koepfe" aria-hidden="true"><img src="assets/img/stimmen/nurettin-sogukcesme.png" alt="" width="32" height="32"><img src="assets/img/stimmen/google-review-gent-karaxha.png" alt="" width="32" height="32"><img src="assets/img/stimmen/google-review-waveboy.png" alt="" width="32" height="32"></span>
-          <span><strong>5,0</strong> <span class="sterne" aria-hidden="true">★★★★★</span><br><small>Bewertungen auf Google ↗</small></span>
-        </a>
+        <div class="faecher" aria-hidden="true">
+          <figure class="faecher__blatt faecher__blatt--3"><img src="assets/img/projekte/memic.webp" alt=""></figure>
+          <figure class="faecher__blatt faecher__blatt--2"><img src="assets/img/projekte/blackmagic.webp" alt=""></figure>
+          <figure class="faecher__blatt faecher__blatt--1"><img src="assets/img/projekte/yabis.webp" alt=""></figure>
+          <figure class="faecher__ich ecke"><div class="foto-platz"><span>Foto folgt</span></div><figcaption>Bilal Altuntas</figcaption></figure>
+        </div>
       </div>
-      <figure class="hero__foto ecke">
-        <div class="foto-platz" role="img" aria-label="Platzhalter für ein Foto von Bilal Altuntas"><span>Foto von Bilal folgt</span></div>
-        <figcaption><strong>Bilal Altuntas</strong> Inhaber von sideTwo</figcaption>
-      </figure>
+      <span class="seite-zwei__schatten" aria-hidden="true"></span>
     </div>
+
+    <!-- Seite eins: euer Handwerk (das Blatt, das umgeblättert wird) -->
+    <div class="seite-eins">
+      <div class="seite-eins__vorne">
+        <div class="rahmen seite-eins__inhalt">
+          <p class="seite-nr">Seite 01 · euer Handwerk</p>
+          <p class="seite-eins__titel">Seite eins ist <span class="wort-akzent">euer Handwerk.</span></p>
+          <p class="seite-eins__lead">Die Arbeit, die ihr jeden Tag macht. Mit Werkzeug, Erfahrung und Kunden, die euch kennen.</p>
+          <p class="seite-eins__hinweis"><span aria-hidden="true">↓</span> Scrollt weiter oder zieht an der Ecke</p>
+        </div>
+        <span class="seite-eins__licht" aria-hidden="true"></span>
+        <button class="seite-eins__ecke" type="button" data-umblaettern aria-label="Seite umblättern"><span>Umblättern</span></button>
+      </div>
+      <div class="seite-eins__hinten" aria-hidden="true"><span>side<b>Two</b></span></div>
+    </div>
+
   </div>
 </section>
 
@@ -381,6 +404,6 @@
   </div>
 </footer>
 
-<script src="assets/seite.js?v=1" defer></script>
+<script src="assets/seite.js?v=2" defer></script>
 </body>
 </html>

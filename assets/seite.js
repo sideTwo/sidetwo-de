@@ -15,6 +15,30 @@
     });
   }
 
+  /* WOW: Seite eins blättert beim Scrollen in 3D um. Nur eine CSS-Variable pro Bild, der Rest ist transform. */
+  const blatt = document.querySelector('.blatt');
+  if (blatt) {
+    const seiteZwei = blatt.querySelector('.seite-zwei');
+    const ende = () => blatt.offsetTop + blatt.offsetHeight - innerHeight;
+    if (!ruhig.matches) {
+      let geplant = false;
+      const weich = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+      const update = () => {
+        geplant = false;
+        const weg = blatt.offsetHeight - innerHeight;
+        const p = weich(Math.min(1, Math.max(0, -blatt.getBoundingClientRect().top / weg)));
+        blatt.style.setProperty('--p', p.toFixed(4));
+        blatt.classList.toggle('ist-umgeblaettert', p > .995);
+      };
+      addEventListener('scroll', () => { if (!geplant) { geplant = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update);
+      update();
+      // Wer per Tastatur in Seite zwei springt, bekommt sie sofort aufgeblättert
+      seiteZwei.addEventListener('focusin', () => { if (scrollY < ende() - 2) scrollTo({ top: ende(), behavior: 'auto' }); });
+    }
+    blatt.querySelector('[data-umblaettern]')?.addEventListener('click', () => scrollTo({ top: ende(), behavior: ruhig.matches ? 'auto' : 'smooth' }));
+  }
+
   /* Arbeiten: aktives Projekt links steuert die Bühne rechts (Kundenseite läuft einmal durch).
      Am Handy/Tablet (Bühne ausgeblendet) läuft die Vorschau im Listeneintrag. */
   const projekte = [...document.querySelectorAll('.projekt')];
