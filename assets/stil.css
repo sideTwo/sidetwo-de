@@ -256,7 +256,7 @@ html.anfrage-offen { overflow: hidden; }
 
 /* =================== WOW: Seite eins blättert in 3D um =================== */
 /* --p (0…1) setzt seite.js beim Scrollen. Bewegt wird nur transform/opacity → läuft auf der Grafikkarte. */
-.blatt { --p: 0; position: relative; height: 240vh; background: var(--petrol); }
+.blatt { --p: 0; position: relative; height: 240vh; margin-top: calc(var(--kopf-h, 70px) * -1); background: var(--petrol); } /* liegt unter der Kopfleiste, damit die bildschirmhohe Bühne ganz sichtbar ist */
 .blatt__buehne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 3200px; perspective-origin: 0% 50%; }
 .seite-nr { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.3rem; color: var(--grau); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .seite-nr::before { content: ""; width: 22px; height: 2px; background: currentColor; }

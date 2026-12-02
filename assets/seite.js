@@ -15,6 +15,12 @@
     });
   }
 
+  /* Höhe der Kopfleiste als CSS-Variable: Die Hero-Bühne rutscht darunter und ist so von Anfang an ganz sichtbar. */
+  const kopf = document.querySelector('.kopf');
+  const kopfMessen = () => { if (kopf) document.documentElement.style.setProperty('--kopf-h', `${kopf.offsetHeight}px`); };
+  kopfMessen();
+  addEventListener('resize', kopfMessen);
+
   /* WOW: Seite eins blättert beim Scrollen in 3D um. Nur eine CSS-Variable pro Bild, der Rest ist transform. */
   const blatt = document.querySelector('.blatt');
   if (blatt) {
