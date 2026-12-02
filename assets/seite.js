@@ -136,17 +136,13 @@
     ordnen();
   }
 
-  /* Eigener Zeiger: folgt der Maus, wird über Projekten groß mit Text. Läuft nur, solange er sich bewegt. */
+  /* Eigener Zeiger: sitzt genau auf der Maus (ohne Nachziehen), wird über Projekten groß mit Text. */
   const zeiger = document.querySelector('.zeiger');
   if (zeiger && matchMedia('(hover: hover) and (pointer: fine)').matches && !ruhig.matches) {
     const punkt = zeiger.querySelector('span');
-    let zx = 0, zy = 0, ax = 0, ay = 0, laeuft = false;
-    const folgen = () => {
-      ax += (zx - ax) * .22; ay += (zy - ay) * .22;
-      zeiger.style.transform = `translate3d(${ax}px, ${ay}px, 0)`;
-      if (Math.abs(zx - ax) + Math.abs(zy - ay) > .3) requestAnimationFrame(folgen); else laeuft = false;
-    };
-    addEventListener('pointermove', e => { zx = e.clientX; zy = e.clientY; zeiger.classList.add('ist-an'); if (!laeuft) { laeuft = true; requestAnimationFrame(folgen); } }, { passive: true });
+    let zx = 0, zy = 0, laeuft = false;
+    const setzen = () => { laeuft = false; zeiger.style.transform = `translate3d(${zx}px, ${zy}px, 0)`; };
+    addEventListener('pointermove', e => { zx = e.clientX; zy = e.clientY; zeiger.classList.add('ist-an'); if (!laeuft) { laeuft = true; requestAnimationFrame(setzen); } }, { passive: true });
     document.addEventListener('pointerleave', () => zeiger.classList.remove('ist-an'));
     document.querySelectorAll('[data-zeiger]').forEach(el => {
       el.addEventListener('pointerenter', () => { punkt.textContent = el.dataset.zeiger; zeiger.classList.add('ist-gross'); });
