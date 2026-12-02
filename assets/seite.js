@@ -136,17 +136,29 @@
     ordnen();
   }
 
-  /* Eigener Zeiger: sitzt genau auf der Maus (ohne Nachziehen), wird über Projekten groß mit Text. */
+  /* Eigener Zeiger: ersetzt den Mauszeiger (nur Maus). Groß mit Text über Projekten,
+     größer über Klickbarem, ausgeblendet über Textfeldern (dort normaler Textcursor). */
   const zeiger = document.querySelector('.zeiger');
   if (zeiger && matchMedia('(hover: hover) and (pointer: fine)').matches && !ruhig.matches) {
     const punkt = zeiger.querySelector('span');
-    let zx = 0, zy = 0, laeuft = false;
-    const setzen = () => { laeuft = false; zeiger.style.transform = `translate3d(${zx}px, ${zy}px, 0)`; };
-    addEventListener('pointermove', e => { zx = e.clientX; zy = e.clientY; zeiger.classList.add('ist-an'); if (!laeuft) { laeuft = true; requestAnimationFrame(setzen); } }, { passive: true });
-    document.addEventListener('pointerleave', () => zeiger.classList.remove('ist-an'));
-    document.querySelectorAll('[data-zeiger]').forEach(el => {
-      el.addEventListener('pointerenter', () => { punkt.textContent = el.dataset.zeiger; zeiger.classList.add('ist-gross'); });
-      el.addEventListener('pointerleave', () => { zeiger.classList.remove('ist-gross'); });
+    const wurzel = document.documentElement;
+    const klickbar = 'a, button, summary, label, select, [role="button"], .zitat';
+    const textfeld = 'input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="submit"]):not([type="button"]), textarea, select';
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      zeiger.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      if (!zeiger.classList.contains('ist-an')) { zeiger.classList.add('ist-an'); wurzel.classList.add('zeiger-an'); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { zeiger.classList.remove('ist-an'); wurzel.classList.remove('zeiger-an'); });
+    document.addEventListener('pointerover', e => {
+      const t = e.target instanceof Element ? e.target : null;
+      if (!t) return;
+      const gross = t.closest('[data-zeiger]');
+      const text = !gross && t.closest(textfeld);
+      if (gross && punkt.textContent !== gross.dataset.zeiger) punkt.textContent = gross.dataset.zeiger;
+      zeiger.classList.toggle('ist-gross', !!gross);
+      zeiger.classList.toggle('ist-text', !!text);
+      zeiger.classList.toggle('ist-link', !gross && !text && !!t.closest(klickbar));
     });
   }
 

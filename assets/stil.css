@@ -503,9 +503,14 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 
 /* ---------- Eigener Zeiger (nur Maus) ---------- */
 .zeiger { position: fixed; left: 0; top: 0; z-index: 90; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
-.zeiger span { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); color: var(--tinte); font-size: 0; font-weight: 800; white-space: nowrap; transition: width .35s var(--ease), height .35s var(--ease), left .35s var(--ease), top .35s var(--ease), font-size .2s; }
+.zeiger span { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 1.5px rgba(18, 26, 27, .55); color: var(--tinte); font-size: 0; font-weight: 800; white-space: nowrap; transition: width .35s var(--ease), height .35s var(--ease), left .35s var(--ease), top .35s var(--ease), font-size .2s, transform .25s var(--ease), opacity .2s; }
 .zeiger.ist-an { opacity: 1; }
-.zeiger.ist-gross span { left: -46px; top: -46px; width: 92px; height: 92px; font-size: .8rem; }
+.zeiger.ist-link span { transform: scale(2.6); opacity: .55; }
+.zeiger.ist-text span { transform: scale(.3); opacity: 0; }
+.zeiger.ist-gross span { left: -46px; top: -46px; width: 92px; height: 92px; font-size: .8rem; box-shadow: none; }
+/* Der Punkt ersetzt den Mauszeiger. In Textfeldern bleibt der normale Textcursor. */
+html.zeiger-an, html.zeiger-an * { cursor: none !important; }
+html.zeiger-an :is(input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="submit"]):not([type="button"]), textarea, select) { cursor: auto !important; }
 @media (hover: none), (pointer: coarse) { .zeiger { display: none; } }
 
 /* ---------- Tablet / Handy ---------- */
