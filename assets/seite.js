@@ -17,7 +17,8 @@
 
   /* Höhe der Kopfleiste als CSS-Variable: Die Hero-Bühne rutscht darunter und ist so von Anfang an ganz sichtbar. */
   const kopf = document.querySelector('.kopf');
-  const kopfMessen = () => { if (kopf) document.documentElement.style.setProperty('--kopf-h', `${kopf.offsetHeight}px`); };
+  let kopfH = 70;
+  const kopfMessen = () => { if (kopf) { kopfH = kopf.offsetHeight; document.documentElement.style.setProperty('--kopf-h', `${kopfH}px`); } };
   kopfMessen();
   addEventListener('resize', kopfMessen);
 
@@ -25,6 +26,7 @@
   const blatt = document.querySelector('.blatt');
   if (blatt) {
     const seiteZwei = blatt.querySelector('.seite-zwei');
+    const akzentZwei = seiteZwei.querySelector('.wort-akzent');
     const ende = () => blatt.offsetTop + blatt.offsetHeight - innerHeight;
     if (!ruhig.matches) {
       let geplant = false;
@@ -35,6 +37,7 @@
         const p = weich(Math.min(1, Math.max(0, -blatt.getBoundingClientRect().top / weg)));
         blatt.style.setProperty('--p', p.toFixed(4));
         blatt.classList.toggle('ist-umgeblaettert', p > .995);
+        if (p > .8 && akzentZwei && !akzentZwei.classList.contains('ist-gezogen')) akzentZwei.classList.add('ist-gezogen');
       };
       addEventListener('scroll', () => { if (!geplant) { geplant = true; requestAnimationFrame(update); } }, { passive: true });
       addEventListener('resize', update);
@@ -67,8 +70,17 @@
   }
   const dienste = [...document.querySelectorAll('.dienst')];
   const dAlt = dienste.map(() => -1);
+  // Kopf: hell/dunkel je nach Seite darunter, Kolumnentitel (Seite 01 … Rückseite), aktiver Menüpunkt
+  const zonen = [...document.querySelectorAll('[data-zone]')];
+  const folios = [...document.querySelectorAll('[data-folio]')];
+  const folio = kopf && kopf.querySelector('.kopf__folio');
+  const menue = { 2: '#arbeiten', 3: '#leistungen', 4: '#ablauf', 5: '#stimmen' };
+  const menueLinks = kopf ? [...kopf.querySelectorAll('.kopf__nav a')] : [];
+  let kopfDunkel = null, folioAlt = -1;
   function fortschritt() {
     // erst alles messen, dann schreiben (kein Layout-Hin-und-Her)
+    const zRects = zonen.map(z => z.getBoundingClientRect());
+    const fRects = folios.map(f => f.getBoundingClientRect());
     const gTop = galerie ? galerie.getBoundingClientRect().top : 0;
     const aRect = ablauf ? ablauf.getBoundingClientRect() : null;
     const dTops = dienste.map(d => d.getBoundingClientRect().top);
@@ -83,6 +95,19 @@
       const p = Math.min(1, Math.max(0, (innerHeight * .85 - aRect.top) / (aRect.height * .9)));
       ablauf.style.setProperty('--p', ruhig.matches ? 1 : p.toFixed(4));
     }
+    if (kopf) {
+      const blattP = blatt ? (ruhig.matches ? 1 : parseFloat(blatt.style.getPropertyValue('--p')) || 0) : 1;
+      const yKopf = kopfH / 2, yFolio = innerHeight * .4;
+      let dunkel = false, s = 0;
+      zonen.forEach((z, i) => { if (zRects[i].top <= yKopf && zRects[i].bottom > yKopf) dunkel = z.dataset.zone === 'blatt' ? blattP > .45 : z.dataset.zone === 'dunkel'; });
+      folios.forEach((f, i) => { if (fRects[i].top <= yFolio && fRects[i].bottom > yFolio) s = f.dataset.folio === 'blatt' ? (blattP > .5 ? 1 : 0) : +f.dataset.folio; });
+      if (dunkel !== kopfDunkel) { kopfDunkel = dunkel; kopf.classList.toggle('ist-dunkel', dunkel); }
+      if (s !== folioAlt) {
+        folioAlt = s;
+        if (folio) folio.style.setProperty('--s', s);
+        menueLinks.forEach(a => a.classList.toggle('ist-aktiv', a.getAttribute('href') === menue[s]));
+      }
+    }
     // Leistungsseiten: die untere weicht zurück, während die nächste sie überdeckt
     if (!ruhig.matches) dienste.forEach((d, i) => {
       const n = i + 1 < dienste.length ? Math.min(1, Math.max(0, (innerHeight - dTops[i + 1]) / innerHeight)) : 0;
@@ -95,6 +120,23 @@
   addEventListener('resize', () => { galerieMessen(); fortschritt(); });
   galerieMessen(); fortschritt();
   addEventListener('load', () => { galerieMessen(); fortschritt(); });
+
+  /* Marker: auf Seite eins nach dem Auftritt, sonst sobald das Schlagwort im Bild ist (Seite zwei: beim Umblättern) */
+  const akzentEins = document.querySelector('.seite-eins .wort-akzent');
+  if (akzentEins) setTimeout(() => akzentEins.classList.add('ist-gezogen'), ruhig.matches ? 0 : 650);
+  einmal([...document.querySelectorAll('.wort-akzent')].filter(a => !a.closest('.blatt')), el => el.classList.add('ist-gezogen'), { threshold: .8 });
+
+  /* Footer: Licht geht einmal an und folgt der Maus ein Stück */
+  const fuss = document.querySelector('.fuss');
+  if (fuss) {
+    einmal([fuss], el => el.classList.add('ist-an'), { threshold: .2 });
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !ruhig.matches) {
+      fuss.addEventListener('pointermove', e => {
+        const r = fuss.getBoundingClientRect();
+        fuss.style.setProperty('--lx', `${Math.round((e.clientX - r.left - r.width / 2) * .35)}px`);
+      }, { passive: true });
+    }
+  }
 
   /* Leistungen: Demo läuft einmal, sobald die Seite oben liegt */
   einmal(document.querySelectorAll('.demo'), el => el.classList.add('spielt'), { threshold: .55 });

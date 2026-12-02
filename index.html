@@ -8,7 +8,7 @@
 <meta name="description" content="sideTwo baut Webseiten, Automatisierungen und KI-Werkzeuge für Handwerk und Betriebe aus der Region. Bilal Altuntas, Bürstadt.">
 <meta name="theme-color" content="#F2F4F1">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/stil.css?v=9">
+<link rel="stylesheet" href="assets/stil.css?v=11">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -31,6 +31,7 @@
 
 <header class="kopf">
   <a class="marke" href="./" aria-label="sideTwo – Startseite">side<b>Two</b></a>
+  <span class="kopf__folio" aria-hidden="true"><span class="folio__fenster"><span class="folio__spalte folio__nr"><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b><b>06</b><b>07</b><b>08</b><b>—</b></span></span><span class="folio__fenster"><span class="folio__spalte folio__name"><i>Euer Handwerk</i><i>Die digitale</i><i>Arbeiten</i><i>Leistungen</i><i>Ablauf</i><i>Stimmen</i><i>Kontakt</i><i>Fragen</i><i>Rückseite</i></span></span></span>
   <nav class="kopf__nav" aria-label="Hauptmenü">
     <a href="#arbeiten">Arbeiten</a>
     <a href="#leistungen">Leistungen</a>
@@ -43,7 +44,7 @@
 <main id="inhalt">
 
 <!-- ============ HERO: Seite eins blättert um, Seite zwei kommt zum Vorschein ============ -->
-<section class="blatt" aria-labelledby="hero-titel">
+<section class="blatt" aria-labelledby="hero-titel" data-zone="blatt" data-folio="blatt">
   <div class="blatt__buehne">
 
     <!-- Seite zwei: die digitale (liegt unter dem Blatt) -->
@@ -91,7 +92,7 @@
 </section>
 
 <!-- ============ SEITE 03 · ARBEITEN: steht still, Projekte fahren seitlich durch ============ -->
-<section class="galerie" id="arbeiten" aria-labelledby="arbeiten-titel" style="--n:7">
+<section class="galerie" id="arbeiten" aria-labelledby="arbeiten-titel" style="--n:7" data-zone="dunkel" data-folio="2">
   <div class="galerie__buehne">
     <div class="rahmen galerie__kopf">
       <div><p class="seite-nr seite-nr--hell">Seite 03 · Arbeiten</p><h2 id="arbeiten-titel" class="wortweise">Seiten, die schon arbeiten.</h2></div>
@@ -160,13 +161,13 @@
 </section>
 
 <!-- ============ SEITE 04 · LEISTUNGEN: vier Seiten schieben sich übereinander ============ -->
-<section class="dienste" id="leistungen" aria-labelledby="leistungen-titel">
+<section class="dienste" id="leistungen" aria-labelledby="leistungen-titel" data-zone="hell" data-folio="3">
   <div class="rahmen dienste__kopf">
     <p class="seite-nr">Seite 04 · Leistungen</p>
     <h2 id="leistungen-titel" class="wortweise">Vier Dinge, die ich für euch baue.</h2>
   </div>
 
-  <article class="dienst dienst--hell">
+  <article class="dienst dienst--hell" data-zone="hell">
     <div class="rahmen dienst__raster">
       <div class="dienst__text">
         <p class="dienst__nr">04.1</p>
@@ -185,7 +186,7 @@
     </div>
   </article>
 
-  <article class="dienst dienst--petrol">
+  <article class="dienst dienst--petrol" data-zone="dunkel">
     <div class="rahmen dienst__raster">
       <div class="dienst__text">
         <p class="dienst__nr">04.2</p>
@@ -203,7 +204,7 @@
     </div>
   </article>
 
-  <article class="dienst dienst--orange">
+  <article class="dienst dienst--orange" data-zone="hell">
     <div class="rahmen dienst__raster">
       <div class="dienst__text">
         <p class="dienst__nr">04.3</p>
@@ -222,7 +223,7 @@
     </div>
   </article>
 
-  <article class="dienst dienst--nacht">
+  <article class="dienst dienst--nacht" data-zone="dunkel">
     <div class="rahmen dienst__raster">
       <div class="dienst__text">
         <p class="dienst__nr">04.4</p>
@@ -240,7 +241,7 @@
 </section>
 
 <!-- ============ SEITE 05 · ABLAUF: Linie zeichnet sich beim Scrollen ============ -->
-<section class="ablauf" id="ablauf" aria-labelledby="ablauf-titel">
+<section class="ablauf" id="ablauf" aria-labelledby="ablauf-titel" data-zone="hell" data-folio="4">
   <div class="rahmen">
     <div class="kopfzeile">
       <div><p class="seite-nr">Seite 05 · Ablauf</p><h2 id="ablauf-titel" class="wortweise">Vom ersten Anruf bis online.</h2></div>
@@ -256,7 +257,7 @@
 </section>
 
 <!-- ============ SEITE 06 · STIMMEN: Papierstapel zum Durchblättern ============ -->
-<section class="stimmen" id="stimmen" aria-labelledby="stimmen-titel">
+<section class="stimmen" id="stimmen" aria-labelledby="stimmen-titel" data-zone="hell" data-folio="5">
   <div class="rahmen stimmen__raster">
     <div class="stimmen__kopf">
       <p class="seite-nr">Seite 06 · Stimmen</p>
@@ -276,7 +277,7 @@
 </section>
 
 <!-- ============ KONTAKT ============ -->
-<section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
+<section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel" data-zone="dunkel" data-folio="6">
   <div class="rahmen kontakt__raster">
     <div class="kontakt__links">
       <p class="seite-nr seite-nr--hell">Seite 07 · Kontakt</p>
@@ -381,7 +382,7 @@
 </section>
 
 <!-- ============ FRAGEN ============ -->
-<section class="fragen" aria-labelledby="fragen-titel">
+<section class="fragen" aria-labelledby="fragen-titel" data-zone="hell" data-folio="7">
   <div class="rahmen fragen__raster">
     <div><p class="seite-nr">Seite 08 · Fragen</p><h2 id="fragen-titel" class="wortweise">Häufige Fragen.</h2></div>
     <div class="fragen__liste">
@@ -398,7 +399,8 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="fuss">
+<footer class="fuss" data-zone="dunkel" data-folio="8">
+  <span class="fuss__licht" aria-hidden="true"></span>
   <div class="rahmen">
     <p class="seite-nr seite-nr--hell">Rückseite</p>
     <div class="fuss__einladung">
@@ -413,9 +415,10 @@
     </div>
     <p class="fuss__unten">© 2026 sideTwo · Bilal Altuntas · Bilder mit „KI-Bild“ auf den gezeigten Kundenseiten sind mit KI erstellt.</p>
   </div>
+  <p class="fuss__wortmarke" aria-hidden="true">side<b>Two</b></p>
 </footer>
 
 <div class="zeiger" aria-hidden="true"><span></span></div>
-<script src="assets/seite.js?v=8" defer></script>
+<script src="assets/seite.js?v=9" defer></script>
 </body>
 </html>
