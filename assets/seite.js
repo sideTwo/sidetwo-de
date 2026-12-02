@@ -39,49 +39,124 @@
     blatt.querySelector('[data-umblaettern]')?.addEventListener('click', () => scrollTo({ top: ende(), behavior: ruhig.matches ? 'auto' : 'smooth' }));
   }
 
-  /* Arbeiten: aktives Projekt links steuert die Bühne rechts (Kundenseite läuft einmal durch).
-     Am Handy/Tablet (Bühne ausgeblendet) läuft die Vorschau im Listeneintrag. */
-  const projekte = [...document.querySelectorAll('.projekt')];
-  const seiten = [...document.querySelectorAll('.buehne__seite')];
-  const handys = [...document.querySelectorAll('.buehne__handybild')];
-  const adresse = document.querySelector('[data-buehne-adresse]');
-  let aktiv = -1;
-  function zeigeProjekt(i) {
-    if (i === aktiv || !seiten[i]) return;
-    aktiv = i;
-    projekte.forEach((p, n) => p.classList.toggle('ist-aktiv', n === i));
-    seiten.forEach((s, n) => { s.classList.toggle('ist-aktiv', n === i); s.classList.remove('laeuft'); });
-    handys.forEach((h, n) => h.classList.toggle('ist-aktiv', n === i));
-    if (adresse) adresse.textContent = projekte[i].dataset.adresse;
-    const bild = seiten[i].querySelector('img');
-    bild.loading = 'eager';
-    if (!ruhig.matches) requestAnimationFrame(() => requestAnimationFrame(() => seiten[i].classList.add('laeuft')));
+  const io = 'IntersectionObserver' in window;
+  const einmal = (els, fn, opt) => {
+    if (!io) { els.forEach(fn); return; }
+    const beob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); beob.unobserve(e.target); } }), opt);
+    els.forEach(el => beob.observe(el));
+  };
+
+  /* Fortschritt pro Abschnitt (--p 0…1). Ein rAF pro Bild, nur CSS-Variablen schreiben. */
+  const galerie = document.querySelector('.galerie');
+  const ablauf = document.querySelector('.ablauf');
+  const galerieNr = document.querySelector('[data-galerie-nr]');
+  const werke = galerie ? galerie.querySelectorAll('.werk').length : 0;
+  let galerieWeg = 0, letzteNr = 1;
+  function galerieMessen() {
+    if (!galerie || ruhig.matches) return;
+    const spur = galerie.querySelector('.galerie__spur');
+    galerieWeg = Math.max(0, spur.scrollWidth - innerWidth);
+    galerie.style.setProperty('--weg', galerieWeg);
+    galerie.style.height = `${galerieWeg + innerHeight * 1.15}px`;
   }
-  if (projekte.length && 'IntersectionObserver' in window) {
-    const breit = matchMedia('(min-width: 1051px)');
-    // Desktop: das Projekt in der Bildschirmmitte ist aktiv. Schmal: Vorschau im Eintrag läuft, wenn er sichtbar ist.
-    const mitte = new IntersectionObserver(eintraege => eintraege.forEach(e => {
-      if (!e.isIntersecting) { if (!breit.matches) e.target.classList.remove('laeuft'); return; }
-      if (breit.matches) zeigeProjekt(+e.target.dataset.index);
-      else if (!ruhig.matches) e.target.classList.add('laeuft');
-    }), { rootMargin: '-45% 0px -45% 0px' });
-    projekte.forEach(p => {
-      mitte.observe(p);
-      p.addEventListener('pointerenter', () => { if (breit.matches) zeigeProjekt(+p.dataset.index); });
-      p.addEventListener('focusin', () => { if (breit.matches) zeigeProjekt(+p.dataset.index); });
+  const dienste = [...document.querySelectorAll('.dienst')];
+  const dAlt = dienste.map(() => -1);
+  function fortschritt() {
+    // erst alles messen, dann schreiben (kein Layout-Hin-und-Her)
+    const gTop = galerie ? galerie.getBoundingClientRect().top : 0;
+    const aRect = ablauf ? ablauf.getBoundingClientRect() : null;
+    const dTops = dienste.map(d => d.getBoundingClientRect().top);
+    if (galerie && !ruhig.matches) {
+      const weg = galerie.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -gTop / weg));
+      galerie.style.setProperty('--p', p.toFixed(4));
+      const nr = Math.round(p * (werke - 1)) + 1;
+      if (nr !== letzteNr && galerieNr) { letzteNr = nr; galerieNr.textContent = String(nr).padStart(2, '0'); }
+    }
+    if (aRect) {
+      const p = Math.min(1, Math.max(0, (innerHeight * .85 - aRect.top) / (aRect.height * .9)));
+      ablauf.style.setProperty('--p', ruhig.matches ? 1 : p.toFixed(4));
+    }
+    // Leistungsseiten: die untere weicht zurück, während die nächste sie überdeckt
+    if (!ruhig.matches) dienste.forEach((d, i) => {
+      const n = i + 1 < dienste.length ? Math.min(1, Math.max(0, (innerHeight - dTops[i + 1]) / innerHeight)) : 0;
+      const w = Math.round(n * 100) / 100;
+      if (w !== dAlt[i]) { dAlt[i] = w; d.style.setProperty('--d', w); }
     });
-    zeigeProjekt(0);
+  }
+  let fGeplant = false;
+  addEventListener('scroll', () => { if (!fGeplant) { fGeplant = true; requestAnimationFrame(() => { fGeplant = false; fortschritt(); }); } }, { passive: true });
+  addEventListener('resize', () => { galerieMessen(); fortschritt(); });
+  galerieMessen(); fortschritt();
+  addEventListener('load', () => { galerieMessen(); fortschritt(); });
+
+  /* Leistungen: Demo läuft einmal, sobald die Seite oben liegt */
+  einmal(document.querySelectorAll('.demo'), el => el.classList.add('spielt'), { threshold: .55 });
+
+  /* Überschriften Wort für Wort */
+  document.querySelectorAll('.wortweise').forEach(h => {
+    if (ruhig.matches || h.children.length) return;
+    const worte = h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.innerHTML = worte.map((w, i) => `<span class="wort" aria-hidden="true" style="--w:${i}">${w}</span>`).join(' ');
+    h.classList.add('ist-geteilt');
+  });
+  einmal(document.querySelectorAll('.wortweise'), el => el.classList.add('ist-sichtbar'), { threshold: .4 });
+
+  /* 5,0 zählt hoch */
+  einmal(document.querySelectorAll('[data-zaehlen]'), el => {
+    if (ruhig.matches) return;
+    const ziel = parseFloat(el.dataset.zaehlen.replace(',', '.')); const t0 = performance.now();
+    const schritt = jetzt => { const x = Math.min(1, (jetzt - t0) / 1100); el.textContent = (ziel * (1 - (1 - x) ** 3)).toFixed(1).replace('.', ','); if (x < 1) requestAnimationFrame(schritt); };
+    requestAnimationFrame(schritt);
+  }, { threshold: .6 });
+
+  /* Stimmen: Papierstapel zum Durchblättern (Knöpfe, Wischen, Pfeiltasten) */
+  const deck = document.querySelector('.deck');
+  if (deck) {
+    const karten = [...deck.querySelectorAll('.zitat')];
+    const nrFeld = document.querySelector('[data-deck-nr]');
+    let reihe = karten.map((_, i) => i), sperre = false;
+    const ordnen = () => { reihe.forEach((k, n) => { karten[k].style.setProperty('--n', n); karten[k].setAttribute('aria-hidden', n ? 'true' : 'false'); }); if (nrFeld) nrFeld.textContent = reihe[0] + 1; };
+    const vor = () => {
+      if (sperre) return; sperre = true;
+      const oben = karten[reihe[0]]; oben.classList.add('fliegt');
+      setTimeout(() => { reihe.push(reihe.shift()); oben.classList.remove('fliegt'); oben.style.transform = ''; ordnen(); sperre = false; }, ruhig.matches ? 0 : 480);
+    };
+    const zurueck = () => { if (sperre) return; reihe.unshift(reihe.pop()); ordnen(); };
+    document.querySelector('[data-deck="vor"]')?.addEventListener('click', vor);
+    document.querySelector('[data-deck="zurueck"]')?.addEventListener('click', zurueck);
+    deck.tabIndex = 0;
+    deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); vor(); } if (e.key === 'ArrowLeft') { e.preventDefault(); zurueck(); } });
+    let start = null, dx = 0;
+    deck.addEventListener('pointerdown', e => { if (sperre) return; start = e.clientX; dx = 0; karten[reihe[0]].classList.add('zieht'); deck.setPointerCapture(e.pointerId); });
+    deck.addEventListener('pointermove', e => { if (start === null) return; dx = e.clientX - start; karten[reihe[0]].style.transform = `translate3d(${dx}px, 0, 0) rotate(${dx / 25}deg)`; });
+    const loslassen = () => { if (start === null) return; const k = karten[reihe[0]]; k.classList.remove('zieht'); start = null; if (Math.abs(dx) > 90) vor(); else k.style.transform = ''; };
+    deck.addEventListener('pointerup', loslassen); deck.addEventListener('pointercancel', loslassen);
+    ordnen();
   }
 
-  /* Einblenden beim Scrollen */
-  document.querySelectorAll('.zitat, .weg li, .leistung').forEach(el => el.setAttribute('data-auf', ''))
-  const ziele = document.querySelectorAll('[data-zeigen], [data-auf]');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(eintraege => eintraege.forEach(e => {
-      if (e.isIntersecting) { const el = e.target; el.classList.add('ist-sichtbar'); io.unobserve(el); setTimeout(() => { el.removeAttribute('data-auf'); el.classList.remove('ist-sichtbar'); }, 700); }
-    }), { threshold: .15 });
-    ziele.forEach(z => io.observe(z));
-  } else { ziele.forEach(z => z.classList.add('ist-sichtbar')); }
+  /* Eigener Zeiger: folgt der Maus, wird über Projekten groß mit Text. Läuft nur, solange er sich bewegt. */
+  const zeiger = document.querySelector('.zeiger');
+  if (zeiger && matchMedia('(hover: hover) and (pointer: fine)').matches && !ruhig.matches) {
+    const punkt = zeiger.querySelector('span');
+    let zx = 0, zy = 0, ax = 0, ay = 0, laeuft = false;
+    const folgen = () => {
+      ax += (zx - ax) * .22; ay += (zy - ay) * .22;
+      zeiger.style.transform = `translate3d(${ax}px, ${ay}px, 0)`;
+      if (Math.abs(zx - ax) + Math.abs(zy - ay) > .3) requestAnimationFrame(folgen); else laeuft = false;
+    };
+    addEventListener('pointermove', e => { zx = e.clientX; zy = e.clientY; zeiger.classList.add('ist-an'); if (!laeuft) { laeuft = true; requestAnimationFrame(folgen); } }, { passive: true });
+    document.addEventListener('pointerleave', () => zeiger.classList.remove('ist-an'));
+    document.querySelectorAll('[data-zeiger]').forEach(el => {
+      el.addEventListener('pointerenter', () => { punkt.textContent = el.dataset.zeiger; zeiger.classList.add('ist-gross'); });
+      el.addEventListener('pointerleave', () => { zeiger.classList.remove('ist-gross'); });
+    });
+  }
+
+  /* Einblenden beim Scrollen (einfach) */
+  document.querySelectorAll('.kontakt__links, .fragen__liste').forEach(el => el.setAttribute('data-auf', ''));
+  einmal(document.querySelectorAll('[data-auf]'), el => { el.classList.add('ist-sichtbar'); setTimeout(() => { el.removeAttribute('data-auf'); el.classList.remove('ist-sichtbar'); }, 700); }, { threshold: .15 });
 
   /* Anfrage */
   const form = document.getElementById('anfrage');
