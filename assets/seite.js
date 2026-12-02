@@ -66,7 +66,7 @@
     const spur = galerie.querySelector('.galerie__spur');
     galerieWeg = Math.max(0, spur.scrollWidth - innerWidth);
     galerie.style.setProperty('--weg', galerieWeg);
-    galerie.style.height = `${galerieWeg + innerHeight * 1.15}px`;
+    galerie.style.height = `${Math.round(galerieWeg * .6 + innerHeight * 1.1)}px`; // waagerecht schneller als gescrollt
   }
   const dienste = [...document.querySelectorAll('.dienst')];
   const dAlt = dienste.map(() => -1);
@@ -84,6 +84,7 @@
     const gTop = galerie ? galerie.getBoundingClientRect().top : 0;
     const aRect = ablauf ? ablauf.getBoundingClientRect() : null;
     const dTops = dienste.map(d => d.getBoundingClientRect().top);
+    const dHoehen = dienste.map(d => d.offsetHeight);
     if (galerie && !ruhig.matches) {
       const weg = galerie.offsetHeight - innerHeight;
       const p = Math.min(1, Math.max(0, -gTop / weg));
@@ -110,7 +111,7 @@
     }
     // Leistungsseiten: die untere weicht zurück, während die nächste sie überdeckt
     if (!ruhig.matches) dienste.forEach((d, i) => {
-      const n = i + 1 < dienste.length ? Math.min(1, Math.max(0, (innerHeight - dTops[i + 1]) / innerHeight)) : 0;
+      const n = i + 1 < dienste.length ? Math.min(1, Math.max(0, (dHoehen[i] - dTops[i + 1]) / dHoehen[i])) : 0;
       const w = Math.round(n * 100) / 100;
       if (w !== dAlt[i]) { dAlt[i] = w; d.style.setProperty('--d', w); }
     });

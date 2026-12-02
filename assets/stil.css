@@ -65,7 +65,7 @@ section { position: relative; }
 .knopf[disabled] { opacity: .6; cursor: progress; }
 [data-magnet] { transition: transform .45s var(--ease), background-color .2s, color .2s, box-shadow .2s; }
 .sterne { color: var(--orange); letter-spacing: .06em; }
-.kopfzeile { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+.kopfzeile { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; margin-bottom: clamp(1.6rem, 3vw, 2.4rem); }
 .kopfzeile h2 { font-size: clamp(2.3rem, 5vw, 4.4rem); }
 .kopfzeile h2 sup { margin-left: .15em; color: var(--orange); font-size: .34em; font-weight: 700; letter-spacing: 0; vertical-align: super; }
 .kopfzeile p { max-width: 36ch; color: var(--grau); }
@@ -104,7 +104,7 @@ section { position: relative; }
 @media (prefers-reduced-motion: reduce) { .js .hero h1, .js .hero__zeile, .js .hero__unten { animation: none; } }
 
 /* ---------- Kontakt ---------- */
-.kontakt { margin-inline: clamp(8px, 1.2vw, 18px); padding: clamp(4rem, 8vw, 7rem) 0; border-radius: clamp(24px, 3vw, 40px); background: var(--petrol); color: var(--hell); --ecke-grund: var(--petrol); }
+.kontakt { margin-inline: clamp(8px, 1.2vw, 18px); padding: clamp(3.5rem, 6vw, 5.5rem) 0; border-radius: clamp(24px, 3vw, 40px); background: var(--petrol); color: var(--hell); --ecke-grund: var(--petrol); }
 .kontakt__raster { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .kontakt__links { display: grid; gap: 1.6rem; }
 .kontakt h2 { font-size: clamp(2.3rem, 4.4vw, 3.9rem); }
@@ -184,7 +184,7 @@ html.anfrage-offen { overflow: hidden; }
 .anfrage-mulde__punkt { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
 
 /* ---------- Fragen ---------- */
-.fragen { padding: clamp(4.5rem, 9vw, 8rem) 0; }
+.fragen { padding: clamp(3.5rem, 6.5vw, 5.5rem) 0; }
 .fragen__raster { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .fragen h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
 .fragen__liste { border-top: 1.5px solid var(--tinte); }
@@ -196,7 +196,7 @@ html.anfrage-offen { overflow: hidden; }
 .fragen details p { max-width: 62ch; padding: 0 3.5rem 1.5rem 0; color: var(--grau); }
 
 /* ---------- Footer ---------- */
-.fuss { margin: 0 clamp(8px, 1.2vw, 18px) clamp(8px, 1.2vw, 18px); padding: clamp(4rem, 8vw, 6.5rem) 0 2rem; border-radius: clamp(24px, 3vw, 40px); background: var(--nacht); color: var(--hell-2); font-size: .93rem; }
+.fuss { margin: 0 clamp(8px, 1.2vw, 18px) clamp(8px, 1.2vw, 18px); padding: clamp(3.5rem, 6vw, 5rem) 0 2rem; border-radius: clamp(24px, 3vw, 40px); background: var(--nacht); color: var(--hell-2); font-size: .93rem; }
 .fuss__einladung { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-bottom: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--linie-hell); }
 .fuss__einladung h2 { max-width: 13ch; color: var(--hell); font-size: clamp(2.6rem, 6.6vw, 6.2rem); line-height: .95; isolation: isolate; }
 .fuss__einladung .wort-akzent { white-space: normal; }
@@ -256,7 +256,7 @@ html.anfrage-offen { overflow: hidden; }
 
 /* =================== WOW: Seite eins blättert in 3D um =================== */
 /* --p (0…1) setzt seite.js beim Scrollen. Bewegt wird nur transform/opacity → läuft auf der Grafikkarte. */
-.blatt { --p: 0; position: relative; height: 240vh; margin-top: calc(var(--kopf-h, 70px) * -1); background: var(--petrol); } /* liegt unter der Kopfleiste, damit die bildschirmhohe Bühne ganz sichtbar ist */
+.blatt { --p: 0; position: relative; height: 175vh; margin-top: calc(var(--kopf-h, 70px) * -1); background: var(--petrol); } /* liegt unter der Kopfleiste, damit die bildschirmhohe Bühne ganz sichtbar ist */
 .blatt__buehne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 3200px; perspective-origin: 0% 50%; }
 .seite-nr { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.3rem; color: var(--grau); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .seite-nr::before { content: ""; width: 22px; height: 2px; background: currentColor; }
@@ -267,8 +267,8 @@ html.anfrage-offen { overflow: hidden; }
   background: radial-gradient(55% 70% at 82% 35%, rgba(239, 158, 57, .16), transparent 70%), var(--petrol); }
 .seite-zwei__raster { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-top: 64px; }
 .seite-zwei__text { display: grid; justify-items: start; gap: 1.5rem; }
-.seite-zwei__text .seite-nr { margin-bottom: 0; }
-.seite-zwei h1 { max-width: 12ch; font-size: clamp(2.8rem, 5.6vw, 5.6rem); line-height: .95; letter-spacing: -.055em; isolation: isolate; }
+.seite-zwei__text .seite-nr { margin-bottom: 0; line-height: 1.45; }
+.seite-zwei__titel { max-width: 12ch; font-size: clamp(2.8rem, 5.6vw, 5.6rem); line-height: .95; letter-spacing: -.055em; isolation: isolate; }
 .seite-zwei__lead { max-width: 42ch; color: var(--hell-2); font-size: clamp(1.02rem, 1.25vw, 1.15rem); }
 .knopf--hellrand { background: transparent; color: var(--hell); box-shadow: inset 0 0 0 1.5px var(--linie-hell); }
 .knopf--hellrand:hover { box-shadow: inset 0 0 0 1.5px var(--hell); }
@@ -309,13 +309,13 @@ html.anfrage-offen { overflow: hidden; }
 @keyframes zupfen { 40% { transform: scale(1.22); } }
 
 @media (max-width: 700px) {
-  .blatt { height: 210vh; }
+  .blatt { height: 160vh; }
   .seite-zwei { align-items: flex-start; }
   .seite-zwei__raster { grid-template-columns: 1fr; gap: 1.2rem; padding-top: 82px; }
   .faecher { order: -1; height: 26svh; }
   .faecher__blatt { width: 70%; }
   .faecher__ich { display: none; }
-  .seite-zwei h1 { font-size: clamp(2.3rem, 10vw, 2.9rem); }
+  .seite-zwei__titel { font-size: clamp(2.3rem, 10vw, 2.9rem); }
   .seite-zwei__text { gap: 1.1rem; }
   .seite-zwei__lead { font-size: .98rem; }
   .seite-zwei .beweis { display: none; }
@@ -355,8 +355,8 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 .werk__leiste { position: relative; display: flex; align-items: center; height: 30px; padding-left: 64px; background: #E5E2DB; color: #6f6b62; font-size: .75rem; font-weight: 700; }
 .werk__leiste i { position: absolute; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: #c8c3b8; }
 .werk__leiste i:nth-child(1) { left: 12px; } .werk__leiste i:nth-child(2) { left: 25px; } .werk__leiste i:nth-child(3) { left: 38px; }
-.werk__seite { display: block; aspect-ratio: 16 / 9.4; overflow: hidden; container-type: size; }
-.werk__seite img { width: 100%; height: auto; transform: translate3d(0, calc((-100% + 100cqh) * var(--q)), 0); }
+.werk__seite { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.werk__seite img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .werk__handy { position: absolute; right: -2.5%; bottom: 4.5rem; width: 15%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border: 4px solid #0a0e0f; border-radius: 18px; background: #fff; box-shadow: -12px 20px 40px -12px rgba(0, 0, 0, .8); transform: translateY(calc((1 - var(--q)) * 30px)); }
 .werk__info { display: flex; align-items: center; gap: 1rem; padding-right: 18%; }
 .werk__nr { color: var(--orange); font-size: .8rem; font-weight: 800; }
@@ -372,9 +372,9 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 
 /* ---------- Seite 04 · Leistungen: Seiten schieben sich übereinander ---------- */
 .dienste { position: relative; }
-.dienste__kopf { padding: clamp(4.5rem, 9vw, 8rem) 0 clamp(2rem, 4vw, 3rem); }
+.dienste__kopf { padding: clamp(3.5rem, 6.5vw, 5.5rem) 0 clamp(1.5rem, 3vw, 2.2rem); }
 .dienste__kopf h2 { max-width: 14ch; font-size: clamp(2.6rem, 6vw, 5.6rem); }
-.dienst { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 90px 0 40px; border-radius: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px) 0 0; box-shadow: 0 -30px 60px -30px rgba(10, 15, 16, .45); }
+.dienst { position: sticky; top: 0; min-height: 82vh; min-height: 82svh; display: flex; align-items: center; padding: 96px 0 48px; border-radius: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px) 0 0; box-shadow: 0 -30px 60px -30px rgba(10, 15, 16, .45); }
 .dienst { transform: scale(calc(1 - var(--d, 0) * .07)); transform-origin: 50% 25%; }
 .dienst::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #0a0f10; opacity: calc(var(--d, 0) * .5); pointer-events: none; }
 .dienst--hell { background: var(--karte); }
@@ -401,7 +401,7 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 .demo-web__bau .b { border-radius: 8px; background: #DDE2DD; transform-origin: 0 50%; transform: scaleX(0); }
 .b1 { grid-column: 1 / -1; } .b2 { grid-column: 1; } .b3 { grid-column: 2; background: var(--orange) !important; opacity: .7; } .b4, .b5, .b6 { grid-row: 3; }
 .demo-web__bau .b6 { display: none; }
-.demo-web__fertig { position: absolute; left: 0; right: 0; top: 28px; width: 100%; opacity: 0; }
+.demo-web__fertig { position: absolute; left: 0; right: 0; top: 28px; width: 100%; height: calc(100% - 28px); object-fit: cover; object-position: top; opacity: 0; }
 .demo-web__stempel { position: absolute; right: 0; bottom: 0; padding: 12px 18px; border-radius: 999px; background: var(--tinte); color: var(--papier); font-weight: 800; transform: scale(0); }
 .spielt .demo-web__bau .b { animation: bauen .6s var(--ease) forwards; }
 .spielt .b2 { animation-delay: .2s !important; } .spielt .b3 { animation-delay: .35s !important; } .spielt .b4 { animation-delay: .5s !important; } .spielt .b5 { animation-delay: .65s !important; }
@@ -458,7 +458,7 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 @keyframes kopf { to { left: 100%; } }
 
 /* ---------- Seite 05 · Ablauf: Linie zeichnet sich ---------- */
-.ablauf { --p: 0; padding: clamp(4.5rem, 9vw, 8rem) 0; }
+.ablauf { --p: 0; padding: clamp(3.5rem, 6.5vw, 5.5rem) 0; }
 .weg { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin: 0; padding: 0; list-style: none; }
 .weg::before, .weg::after { content: ""; position: absolute; left: 28px; right: 12%; top: 27px; height: 2px; }
 .weg::before { background: repeating-linear-gradient(90deg, var(--linie-2) 0 8px, transparent 8px 14px); }
@@ -471,7 +471,7 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 .weg p { color: var(--grau); font-size: .98rem; opacity: calc(.35 + var(--an) * .65); transform: translateY(calc((1 - var(--an)) * 10px)); }
 
 /* ---------- Seite 06 · Stimmen: Papierstapel ---------- */
-.stimmen { padding: clamp(4.5rem, 9vw, 8rem) 0; background: var(--papier-2); overflow: hidden; }
+.stimmen { padding: clamp(3.5rem, 6.5vw, 5.5rem) 0; background: var(--papier-2); overflow: hidden; }
 .stimmen__raster { display: grid; grid-template-columns: minmax(240px, .4fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .stimmen__kopf { display: grid; gap: 1.6rem; justify-items: start; }
 .stimmen__kopf h2 { font-size: clamp(2.3rem, 4.6vw, 4rem); }
@@ -526,9 +526,8 @@ html.zeiger-an :is(input:not([type="radio"]):not([type="checkbox"]):not([type="f
   .galerie { height: 520vh; }
   .galerie__kopf { flex-direction: column; align-items: start; gap: .4rem; }
   .galerie__zaehler b { font-size: 2rem; }
-  .werk { width: 82vw; }
-  .werk__seite { aspect-ratio: 4 / 4.4; }
-  .werk__handy { width: 24%; bottom: 5.5rem; border-width: 3px; border-radius: 12px; }
+  .werk { width: 84vw; }
+  .werk__handy { width: 26%; top: 3.2rem; bottom: auto; border-width: 3px; border-radius: 12px; }
   .werk__info { padding-right: 0; flex-wrap: wrap; }
   .werk__info p { font-size: .8rem; }
   .dienst h3 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
