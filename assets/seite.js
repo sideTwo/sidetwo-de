@@ -58,16 +58,6 @@
   /* Fortschritt pro Abschnitt (--p 0…1). Ein rAF pro Bild, nur CSS-Variablen schreiben. */
   const galerie = document.querySelector('.galerie');
   const ablauf = document.querySelector('.ablauf');
-  const galerieNr = document.querySelector('[data-galerie-nr]');
-  const werke = galerie ? galerie.querySelectorAll('.werk').length : 0;
-  let galerieWeg = 0, letzteNr = 1;
-  function galerieMessen() {
-    if (!galerie || ruhig.matches) return;
-    const spur = galerie.querySelector('.galerie__spur');
-    galerieWeg = Math.max(0, spur.scrollWidth - innerWidth);
-    galerie.style.setProperty('--weg', galerieWeg);
-    galerie.style.height = `${Math.round(galerieWeg * .6 + innerHeight * 1.1)}px`; // waagerecht schneller als gescrollt
-  }
   const dienste = [...document.querySelectorAll('.dienst')];
   const dAlt = dienste.map(() => -1);
   // Kopf: hell/dunkel je nach Seite darunter, Kolumnentitel (Seite 01 … Rückseite), aktiver Menüpunkt
@@ -81,17 +71,9 @@
     // erst alles messen, dann schreiben (kein Layout-Hin-und-Her)
     const zRects = zonen.map(z => z.getBoundingClientRect());
     const fRects = folios.map(f => f.getBoundingClientRect());
-    const gTop = galerie ? galerie.getBoundingClientRect().top : 0;
     const aRect = ablauf ? ablauf.getBoundingClientRect() : null;
     const dTops = dienste.map(d => d.getBoundingClientRect().top);
     const dHoehen = dienste.map(d => d.offsetHeight);
-    if (galerie && !ruhig.matches) {
-      const weg = galerie.offsetHeight - innerHeight;
-      const p = Math.min(1, Math.max(0, -gTop / weg));
-      galerie.style.setProperty('--p', p.toFixed(4));
-      const nr = Math.round(p * (werke - 1)) + 1;
-      if (nr !== letzteNr && galerieNr) { letzteNr = nr; galerieNr.textContent = String(nr).padStart(2, '0'); }
-    }
     if (aRect) {
       const p = Math.min(1, Math.max(0, (innerHeight * .85 - aRect.top) / (aRect.height * .9)));
       ablauf.style.setProperty('--p', ruhig.matches ? 1 : p.toFixed(4));
@@ -118,9 +100,9 @@
   }
   let fGeplant = false;
   addEventListener('scroll', () => { if (!fGeplant) { fGeplant = true; requestAnimationFrame(() => { fGeplant = false; fortschritt(); }); } }, { passive: true });
-  addEventListener('resize', () => { galerieMessen(); fortschritt(); });
-  galerieMessen(); fortschritt();
-  addEventListener('load', () => { galerieMessen(); fortschritt(); });
+  addEventListener('resize', fortschritt);
+  fortschritt();
+  addEventListener('load', fortschritt);
 
   /* Marker: auf Seite eins nach dem Auftritt, sonst sobald das Schlagwort im Bild ist (Seite zwei: beim Umblättern) */
   const akzentEins = document.querySelector('.seite-eins .wort-akzent');
@@ -137,6 +119,60 @@
         fuss.style.setProperty('--lx', `${Math.round((e.clientX - r.left - r.width / 2) * .35)}px`);
       }, { passive: true });
     }
+  }
+
+  /* Arbeiten: waagerecht wischen (Finger, Trackpad, Maus ziehen, Pfeile). Zähler und Balken folgen. */
+  const spur = galerie && galerie.querySelector('.galerie__spur');
+  if (spur) {
+    const karten = [...spur.querySelectorAll('.werk')];
+    const nrFeld = galerie.querySelector('[data-galerie-nr]');
+    const zurueckK = galerie.querySelector('[data-galerie="zurueck"]');
+    const vorK = galerie.querySelector('[data-galerie="vor"]');
+    let nrAlt = 1, sGeplant = false;
+    const stand = () => {
+      sGeplant = false;
+      const max = spur.scrollWidth - spur.clientWidth;
+      const p = max > 0 ? Math.min(1, spur.scrollLeft / max) : 0;
+      galerie.style.setProperty('--p', p.toFixed(3));
+      const nr = Math.round(p * (karten.length - 1)) + 1;
+      if (nr !== nrAlt && nrFeld) { nrAlt = nr; nrFeld.textContent = String(nr).padStart(2, '0'); }
+      if (zurueckK) zurueckK.disabled = spur.scrollLeft < 4;
+      if (vorK) vorK.disabled = spur.scrollLeft > max - 4;
+    };
+    spur.addEventListener('scroll', () => { if (!sGeplant) { sGeplant = true; requestAnimationFrame(stand); } }, { passive: true });
+    addEventListener('resize', stand); stand();
+    const schritt = () => karten[0].offsetWidth + parseFloat(getComputedStyle(spur).columnGap || 0);
+    const verhalten = ruhig.matches ? 'auto' : 'smooth';
+    zurueckK && zurueckK.addEventListener('click', () => spur.scrollBy({ left: -schritt(), behavior: verhalten }));
+    vorK && vorK.addEventListener('click', () => spur.scrollBy({ left: schritt(), behavior: verhalten }));
+    // Mit der Maus ziehen; ein Zug löst keinen Klick auf den Link aus
+    let x0 = 0, l0 = 0, druck = false, gezogen = false;
+    spur.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; druck = true; gezogen = false; x0 = e.clientX; l0 = spur.scrollLeft; });
+    addEventListener('pointermove', e => {
+      if (!druck) return;
+      const dx = e.clientX - x0;
+      if (!gezogen && Math.abs(dx) > 6) { gezogen = true; spur.classList.add('zieht'); }
+      if (gezogen) spur.scrollLeft = l0 - dx;
+    });
+    addEventListener('pointerup', () => {
+      if (!druck) return; druck = false;
+      if (gezogen) { spur.classList.remove('zieht'); const w = schritt(); spur.scrollTo({ left: Math.round(spur.scrollLeft / w) * w, behavior: verhalten }); }
+    });
+    spur.addEventListener('click', e => { if (gezogen) { e.preventDefault(); e.stopPropagation(); gezogen = false; } }, true);
+  }
+
+  /* Webseiten als Video: lädt erst, wenn die Karte zu sehen ist, und läuft nur dann (stumm, Schleife) */
+  const videos = [...document.querySelectorAll('.werk__video')];
+  const sparen = ruhig.matches || (navigator.connection && navigator.connection.saveData);
+  if (videos.length && io && !sparen) {
+    const vBeob = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('laeuft'), { once: true }); }
+        v.play().catch(() => {});
+      } else if (!v.paused) v.pause();
+    }), { threshold: .4 });
+    videos.forEach(v => vBeob.observe(v));
   }
 
   /* Leistungen: Demo läuft einmal, sobald die Seite oben liegt */
