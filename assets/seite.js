@@ -161,17 +161,29 @@
     spur.addEventListener('click', e => { if (gezogen) { e.preventDefault(); e.stopPropagation(); gezogen = false; } }, true);
   }
 
-  /* Webseiten als Video: lädt erst, wenn die Karte zu sehen ist, und läuft nur dann (stumm, Schleife) */
+  /* Webseiten als Video: immer nur eins – die am weitesten sichtbare Karte. Die anderen blenden zurück aufs Standbild. */
   const videos = [...document.querySelectorAll('.werk__video')];
   const sparen = ruhig.matches || (navigator.connection && navigator.connection.saveData);
   if (videos.length && io && !sparen) {
-    const vBeob = new IntersectionObserver(es => es.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting) {
-        if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('laeuft'), { once: true }); }
-        v.play().catch(() => {});
-      } else if (!v.paused) v.pause();
-    }), { threshold: .4 });
+    const anteil = new Map();
+    let aktiv = null;
+    const halte = v => {
+      v.pause(); v.classList.remove('laeuft');
+      setTimeout(() => { if (v !== aktiv) v.currentTime = 0; }, 650);
+    };
+    const waehle = () => {
+      let best = null, max = .6;
+      anteil.forEach((a, v) => { if (a > max) { max = a; best = v; } });
+      if (best === aktiv) return;
+      if (aktiv) halte(aktiv);
+      aktiv = best;
+      if (!best) return;
+      if (!best.src) best.src = best.dataset.src;
+      best.addEventListener('playing', () => { if (best === aktiv) best.classList.add('laeuft'); }, { once: true });
+      best.play().catch(() => {});
+    };
+    const vBeob = new IntersectionObserver(es => { es.forEach(e => anteil.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)); waehle(); },
+      { threshold: [0, .3, .6, .75, .9, 1] });
     videos.forEach(v => vBeob.observe(v));
   }
 
