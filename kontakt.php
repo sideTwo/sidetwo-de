@@ -19,7 +19,7 @@ $ERLAUBT = [
     'image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp',
     'image/heic' => 'heic', 'image/heif' => 'heif', 'application/pdf' => 'pdf',
 ];
-$WORUM = ['Webseite', 'Automatisierung', 'KI-Agenten', 'Social-Media- & KI-Tools', 'Noch nicht sicher'];
+$WORUM = ['Webseite', 'Automatisierung', 'Social-Media- & KI-Tools', 'Noch nicht sicher'];
 $WANN  = ['So bald wie möglich', 'In den nächsten Monaten', 'Keine Eile'];
 $VORHANDEN = ['Logo', 'Fotos', 'Domain', 'Alte Webseite', 'Noch nichts'];
 

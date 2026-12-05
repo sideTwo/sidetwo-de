@@ -437,23 +437,6 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 @keyframes bahn { 0% { opacity: 1; left: -7px; top: -7px; } 33% { opacity: 1; left: calc(100% - 7px); top: -7px; } 66% { opacity: 1; left: calc(100% - 7px); top: calc(100% - 7px); } 100% { opacity: 1; left: -7px; top: calc(100% - 7px); } }
 .k1 { grid-column: 1; grid-row: 1; } .k2 { grid-column: 2; grid-row: 1; } .k3 { grid-column: 2; grid-row: 2; } .k4 { grid-column: 1; grid-row: 2; }
 
-/* Demo KI-Agent: Chat tippt sich */
-.demo-chat { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 24px; border-radius: 22px; background: var(--karte); box-shadow: 0 40px 80px -40px rgba(18, 26, 27, .55); }
-.demo-chat__kopf { display: flex; align-items: center; gap: .6rem; padding-bottom: 12px; border-bottom: 1px solid var(--linie); color: var(--grau); font-size: .85rem; font-weight: 700; }
-.demo-chat__kopf i { width: 8px; height: 8px; border-radius: 50%; background: var(--gruen); }
-.demo-chat .blase, .demo-chat .tippt { max-width: 80%; margin: 0; padding: 11px 15px; border-radius: 16px; font-size: .98rem; line-height: 1.4; opacity: 0; transform: translateY(8px) scale(.98); }
-.blase--kunde { align-self: flex-end; background: var(--tinte); color: var(--papier); border-bottom-right-radius: 4px; }
-.blase--ki { align-self: flex-start; background: var(--papier-2); border-bottom-left-radius: 4px; }
-.tippt { align-self: flex-start; display: flex; gap: 4px; background: var(--papier-2); }
-.tippt i { width: 7px; height: 7px; border-radius: 50%; background: var(--grau-2); }
-.spielt .c1 { animation: blase .45s var(--ease) .2s forwards; }
-.spielt .c2 { animation: blase .3s var(--ease) .9s forwards, weg .2s ease 2s forwards; }
-.spielt .c3 { animation: blase .45s var(--ease) 2.1s forwards; }
-.spielt .c4 { animation: blase .45s var(--ease) 3.1s forwards; }
-.spielt .c5 { animation: blase .45s var(--ease) 4s forwards; }
-@keyframes blase { to { opacity: 1; transform: none; } }
-@keyframes weg { to { opacity: 0; height: 0; padding: 0; margin: -6px 0; } }
-
 /* Demo Schnitt-Tool: Abspielkopf schneidet */
 .demo-schnitt { display: grid; grid-template-rows: 1fr auto auto; gap: 14px; justify-items: center; }
 .demo-schnitt__handy { position: relative; height: 100%; aspect-ratio: 9 / 16; max-height: 300px; overflow: hidden; border: 5px solid #000; border-radius: 22px; background: radial-gradient(120% 70% at 30% 20%, var(--orange), #a45632 40%, #1a2526 82%); }
@@ -468,6 +451,7 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 .spielt .s1, .spielt .s3, .spielt .s5 { background: var(--orange); }
 .spielt .demo-schnitt__untertitel { animation: einblenden .4s ease 1s forwards; }
 .spielt .demo-schnitt__fertig { animation: blase .5s var(--ease) 2.8s forwards; }
+@keyframes blase { to { opacity: 1; transform: none; } }
 @keyframes kopf { to { left: 100%; } }
 
 /* ---------- Seite 05 · Ablauf: Linie zeichnet sich ---------- */
