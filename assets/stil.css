@@ -668,3 +668,11 @@ p, li, summary { text-wrap: pretty; }
 .spielt .demo-web__blatt { animation: blatt-um 1.3s cubic-bezier(.6, .05, .25, 1) 1.1s forwards; }
 @keyframes blatt-um { 70% { opacity: 1; } to { transform: perspective(1400px) rotateY(-100deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .demo-web__blatt { display: none; } }
+
+/* Foto von Bilal (2026-12-06): echtes Foto, leicht entsättigt, kein KI-Bild */
+.faecher__ich img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.kontakt__foto { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--orange); }
+@media (max-width: 700px) {
+  .faecher__ich { display: block; left: auto; right: 0; width: 30%; border-radius: 14px; }
+  .faecher__ich figcaption { left: 6px; right: 6px; bottom: 6px; padding: 4px 6px; font-size: .66rem; }
+}
