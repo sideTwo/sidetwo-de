@@ -29,28 +29,38 @@
     const akzentZwei = seiteZwei.querySelector('.wort-akzent');
     const ende = () => blatt.offsetTop + blatt.offsetHeight - innerHeight;
 
-    /* Großer Bildschirm auf Seite zwei: spielt die Highlights nacheinander. Lädt erst, wenn das Blatt sich hebt. */
+    /* Großer Bildschirm auf Seite zwei: spielt die Highlights nacheinander. Lädt erst, wenn das Blatt sich hebt.
+       Alle Projekte stehen als Browser-Reiter oben, der aktive füllt sich orange mit der Laufzeit; Klick wechselt. */
     const schirm = seiteZwei.querySelector('[data-schirm]');
     let schirmAn = () => {};
-    if (schirm && !(navigator.connection && navigator.connection.saveData)) {
+    if (schirm) {
       const liste = JSON.parse(schirm.dataset.schirm);
+      const mitFilm = !ruhig.matches && !(navigator.connection && navigator.connection.saveData);
       const video = schirm.querySelector('[data-schirm-video]'), bild = schirm.querySelector('[data-schirm-bild]');
-      const domain = schirm.querySelector('[data-schirm-domain]'), name = schirm.querySelector('[data-schirm-name]'), was = schirm.querySelector('[data-schirm-was]');
-      const punkte = [...schirm.querySelectorAll('[data-schirm-punkte] i')];
-      let nr = 0, laeuft = false, sichtbar = true;
-      const zeige = i => {
+      const name = schirm.querySelector('[data-schirm-name]'), was = schirm.querySelector('[data-schirm-was]');
+      const reiter = [...schirm.querySelectorAll('[data-schirm-reiter] button')];
+      let nr = 0, laeuft = false, sichtbar = true, weiter = 0, wechsel = 0;
+      const fortschritt = () => {
+        if (video.duration) reiter[nr].style.setProperty('--t', (video.currentTime / video.duration).toFixed(3));
+        if (!video.paused && !video.ended) requestAnimationFrame(fortschritt);
+      };
+      video.addEventListener('playing', () => { video.classList.add('laeuft'); requestAnimationFrame(fortschritt); });
+      const zeige = (i, sofort) => {
+        clearTimeout(weiter); clearTimeout(wechsel);
         nr = i; const e = liste[i];
-        video.classList.remove('laeuft');
-        setTimeout(() => {
-          bild.src = e.b; domain.textContent = e.d; name.textContent = e.n; was.textContent = e.w;
-          punkte.forEach((pk, k) => pk.classList.toggle('ist-an', k === i));
-          video.src = e.v; video.addEventListener('playing', () => video.classList.add('laeuft'), { once: true });
+        reiter.forEach((r, k) => { r.classList.toggle('ist-an', k === i); r.style.setProperty('--t', 0); });
+        video.classList.remove('laeuft'); video.pause();
+        wechsel = setTimeout(() => {
+          bild.src = e.b; name.textContent = e.n; was.textContent = e.w;
+          if (!mitFilm) return;
+          video.src = e.v;
           if (sichtbar) video.play().catch(() => {});
-        }, i === 0 && !laeuft ? 0 : 500);
+        }, sofort ? 0 : 450);
       };
       // Nach dem letzten Bild kurz stehen lassen, dann das nächste Highlight
-      video.addEventListener('ended', () => setTimeout(() => zeige((nr + 1) % liste.length), 1400));
-      schirmAn = () => { if (laeuft || ruhig.matches) return; laeuft = true; zeige(0); };
+      video.addEventListener('ended', () => { reiter[nr].style.setProperty('--t', 1); weiter = setTimeout(() => zeige((nr + 1) % liste.length), 1400); });
+      reiter.forEach((r, k) => r.addEventListener('click', () => { laeuft = true; zeige(k); }));
+      schirmAn = () => { if (laeuft || !mitFilm) return; laeuft = true; zeige(0, true); };
       if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (!laeuft) return; sichtbar ? video.play().catch(() => {}) : video.pause(); }).observe(blatt);
     }
 
