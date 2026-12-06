@@ -724,3 +724,43 @@ p, li, summary { text-wrap: pretty; }
 ::view-transition-new(root) { z-index: 1; animation: none; }
 @keyframes blatt-weg { to { transform: perspective(1800px) rotateY(-80deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root) { animation: none; } }
+
+/* =================== Seite zwei: großer Bildschirm (2026-12-06) ===================
+   Liegt beim Umblättern schräg im Raum und dreht sich mit --p fast gerade.
+   Darin laufen nacheinander die echten Highlights (Yabis-Bad, Politur, Felge). */
+@media (min-width: 701px) {
+  .seite-zwei__raster { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+}
+.faecher.schirm { height: auto; transform: none; perspective: 1700px; }
+.schirm__geraet { position: relative; border-radius: 14px; overflow: hidden; background: #0d1414;
+  box-shadow: 0 0 0 1px rgba(238, 241, 238, .12), 0 50px 100px -30px rgba(0, 0, 0, .85), 0 20px 40px -20px rgba(0, 0, 0, .6);
+  transform-origin: 20% 50%;
+  transform: translateX(calc((1 - var(--p)) * 8%)) rotateY(calc(-8deg - (1 - var(--p)) * 24deg)) rotateX(calc(3deg + (1 - var(--p)) * 6deg)) scale(calc(.84 + var(--p) * .12));
+  will-change: transform; }
+.schirm__leiste { position: relative; display: flex; align-items: center; height: 34px; padding-left: 74px; background: #1b2626; color: rgba(238, 241, 238, .62); font-size: .78rem; font-weight: 700; }
+.schirm__leiste i { position: absolute; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: rgba(238, 241, 238, .22); }
+.schirm__leiste i:nth-child(1) { left: 14px; } .schirm__leiste i:nth-child(2) { left: 29px; } .schirm__leiste i:nth-child(3) { left: 44px; }
+.schirm__leiste b { transition: opacity .4s; }
+.schirm__bild { position: relative; aspect-ratio: 16 / 10; background: #F4F2ED; }
+.schirm__bild img, .schirm__bild video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.schirm__bild video { opacity: 0; transition: opacity .5s; }
+.schirm__bild video.laeuft { opacity: 1; }
+/* Licht hinter dem Schirm: wird beim Umblättern heller */
+.schirm__glut { position: absolute; inset: 8% 0 0 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(239, 158, 57, .35), transparent); filter: blur(30px); opacity: calc(.2 + var(--p) * .8); pointer-events: none; }
+.schirm__unter { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; margin: 1.1rem 0 0 30%; color: var(--hell-2); font-size: .9rem;
+  opacity: clamp(0, (var(--p) - .7) * 4, 1); }
+.schirm__unter b { color: var(--hell); }
+.schirm__punkte { display: inline-flex; gap: 6px; margin-left: auto; }
+.schirm__punkte i { width: 22px; height: 3px; border-radius: 2px; background: rgba(238, 241, 238, .2); transition: background .4s; }
+.schirm__punkte i.ist-an { background: var(--orange); }
+.schirm .faecher__ich { left: -7%; bottom: -4%; width: 25%; z-index: 2; transform: translateY(calc((1 - var(--p)) * 40px)); }
+@media (max-width: 700px) {
+  .faecher.schirm { margin-right: 0; perspective: 1200px; }
+  .schirm__geraet { transform: rotateY(calc((1 - var(--p)) * -24deg)) scale(calc(.9 + var(--p) * .1)); border-radius: 10px; }
+  .schirm__leiste { height: 24px; padding-left: 48px; font-size: .66rem; }
+  .schirm__leiste i { top: 9px; width: 6px; height: 6px; } .schirm__leiste i:nth-child(2) { left: 24px; } .schirm__leiste i:nth-child(3) { left: 34px; }
+  .schirm__unter { display: none; }
+  .schirm .faecher__ich { display: none; } /* am Handy zu klein; das Foto steht bei der Anfrage */
+  .seite-zwei__raster { gap: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .schirm__geraet, .schirm .faecher__ich { transform: none; } .schirm__unter { opacity: 1; } }

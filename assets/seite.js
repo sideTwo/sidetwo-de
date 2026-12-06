@@ -28,6 +28,32 @@
     const seiteZwei = blatt.querySelector('.seite-zwei');
     const akzentZwei = seiteZwei.querySelector('.wort-akzent');
     const ende = () => blatt.offsetTop + blatt.offsetHeight - innerHeight;
+
+    /* Großer Bildschirm auf Seite zwei: spielt die Highlights nacheinander. Lädt erst, wenn das Blatt sich hebt. */
+    const schirm = seiteZwei.querySelector('[data-schirm]');
+    let schirmAn = () => {};
+    if (schirm && !(navigator.connection && navigator.connection.saveData)) {
+      const liste = JSON.parse(schirm.dataset.schirm);
+      const video = schirm.querySelector('[data-schirm-video]'), bild = schirm.querySelector('[data-schirm-bild]');
+      const domain = schirm.querySelector('[data-schirm-domain]'), name = schirm.querySelector('[data-schirm-name]'), was = schirm.querySelector('[data-schirm-was]');
+      const punkte = [...schirm.querySelectorAll('[data-schirm-punkte] i')];
+      let nr = 0, laeuft = false, sichtbar = true;
+      const zeige = i => {
+        nr = i; const e = liste[i];
+        video.classList.remove('laeuft');
+        setTimeout(() => {
+          bild.src = e.b; domain.textContent = e.d; name.textContent = e.n; was.textContent = e.w;
+          punkte.forEach((pk, k) => pk.classList.toggle('ist-an', k === i));
+          video.src = e.v; video.addEventListener('playing', () => video.classList.add('laeuft'), { once: true });
+          if (sichtbar) video.play().catch(() => {});
+        }, i === 0 && !laeuft ? 0 : 500);
+      };
+      // Nach dem letzten Bild kurz stehen lassen, dann das nächste Highlight
+      video.addEventListener('ended', () => setTimeout(() => zeige((nr + 1) % liste.length), 1400));
+      schirmAn = () => { if (laeuft || ruhig.matches) return; laeuft = true; zeige(0); };
+      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (!laeuft) return; sichtbar ? video.play().catch(() => {}) : video.pause(); }).observe(blatt);
+    }
+
     if (!ruhig.matches) {
       let geplant = false;
       const weich = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
@@ -38,6 +64,7 @@
         blatt.style.setProperty('--p', p.toFixed(4));
         blatt.classList.toggle('ist-umgeblaettert', p > .995);
         if (p > .8 && akzentZwei && !akzentZwei.classList.contains('ist-gezogen')) akzentZwei.classList.add('ist-gezogen');
+        if (p > .04) schirmAn();
       };
       addEventListener('scroll', () => { if (!geplant) { geplant = true; requestAnimationFrame(update); } }, { passive: true });
       addEventListener('resize', update);
