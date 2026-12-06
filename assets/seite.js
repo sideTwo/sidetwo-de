@@ -163,24 +163,32 @@
 
   /* Kundenseiten gleiten langsam durchs Bild: immer nur die am weitesten sichtbare Karte. Die anderen zeigen das Standbild.
      Das lange Bild lädt erst, wenn seine Karte dran ist. */
-  const lange = [...document.querySelectorAll('.werk__lang')];
+  // Drei Karten zeigen ihr Highlight als Video: einmal von vorn abspielen, das letzte Bild bleibt stehen.
+  const lange = [...document.querySelectorAll('.werk__lang, .werk__video')];
   const sparen = ruhig.matches || (navigator.connection && navigator.connection.saveData);
   if (lange.length && io && !sparen) {
     const anteil = new Map();
     let aktiv = null;
     const zeige = b => { if (b === aktiv) b.classList.add('laeuft'); };
+    const halte = b => {
+      b.classList.remove('laeuft');
+      if (b.tagName === 'VIDEO') { b.pause(); setTimeout(() => { if (b !== aktiv) b.currentTime = 0; }, 650); }
+    };
     const waehle = () => {
       let best = null, max = .6;
       anteil.forEach((a, b) => { if (a > max) { max = a; best = b; } });
       if (best === aktiv) return;
-      if (aktiv) aktiv.classList.remove('laeuft');
+      if (aktiv) halte(aktiv);
       aktiv = best;
       if (!best) return;
       if (!best.src) best.src = best.dataset.src;
-      if (best.complete && best.naturalWidth) zeige(best);
+      if (best.tagName === 'VIDEO') {
+        best.addEventListener('playing', () => zeige(best), { once: true });
+        best.currentTime = 0; best.play().catch(() => {});
+      } else if (best.complete && best.naturalWidth) zeige(best);
       else best.addEventListener('load', () => zeige(best), { once: true });
     };
-    const lBeob = new IntersectionObserver(es => { es.forEach(e => anteil.set(e.target.querySelector('.werk__lang'), e.isIntersecting ? e.intersectionRatio : 0)); waehle(); },
+    const lBeob = new IntersectionObserver(es => { es.forEach(e => anteil.set(e.target.querySelector('.werk__lang, .werk__video'), e.isIntersecting ? e.intersectionRatio : 0)); waehle(); },
       { threshold: [0, .3, .6, .75, .9, 1] });
     lange.forEach(b => lBeob.observe(b.parentElement));
   }

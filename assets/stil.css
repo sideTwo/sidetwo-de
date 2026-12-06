@@ -368,6 +368,11 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 .werk__seite .werk__lang { position: absolute; left: 0; top: 0; height: auto; object-fit: initial; opacity: 0; transition: opacity .6s; }
 .werk__seite .werk__lang.laeuft { opacity: 1; animation: gleiten 18s ease-in-out .6s infinite alternate; }
 @keyframes gleiten { 0%, 12% { transform: translateY(0); } 88%, 100% { transform: translateY(-66.667%); } }
+/* Drei Karten zeigen stattdessen ihr Highlight als scharfes Video (einmal abspielen, dann letztes Bild stehen lassen) */
+.werk__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .6s; }
+.werk__video.laeuft { opacity: 1; }
+/* läuft das Video, macht das Handy Platz – es würde die Klicks verdecken */
+.werk:has(.werk__video.laeuft) .werk__handy { opacity: 0; transform: translateY(14px); }
 .werk__handy { position: absolute; right: -2.5%; bottom: 4.5rem; width: 15%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border: 4px solid #0a0e0f; border-radius: 18px; background: #fff; box-shadow: -12px 20px 40px -12px rgba(0, 0, 0, .8); }
 .werk__handy { transition: opacity .5s, transform .5s cubic-bezier(.2,.7,.2,1); }
 .werk__info { display: flex; align-items: center; gap: 1rem; padding-right: 18%; }
