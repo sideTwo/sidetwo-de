@@ -161,30 +161,28 @@
     spur.addEventListener('click', e => { if (gezogen) { e.preventDefault(); e.stopPropagation(); gezogen = false; } }, true);
   }
 
-  /* Webseiten als Video: immer nur eins – die am weitesten sichtbare Karte. Die anderen blenden zurück aufs Standbild. */
-  const videos = [...document.querySelectorAll('.werk__video')];
+  /* Kundenseiten gleiten langsam durchs Bild: immer nur die am weitesten sichtbare Karte. Die anderen zeigen das Standbild.
+     Das lange Bild lädt erst, wenn seine Karte dran ist. */
+  const lange = [...document.querySelectorAll('.werk__lang')];
   const sparen = ruhig.matches || (navigator.connection && navigator.connection.saveData);
-  if (videos.length && io && !sparen) {
+  if (lange.length && io && !sparen) {
     const anteil = new Map();
     let aktiv = null;
-    const halte = v => {
-      v.pause(); v.classList.remove('laeuft');
-      setTimeout(() => { if (v !== aktiv) v.currentTime = 0; }, 650);
-    };
+    const zeige = b => { if (b === aktiv) b.classList.add('laeuft'); };
     const waehle = () => {
       let best = null, max = .6;
-      anteil.forEach((a, v) => { if (a > max) { max = a; best = v; } });
+      anteil.forEach((a, b) => { if (a > max) { max = a; best = b; } });
       if (best === aktiv) return;
-      if (aktiv) halte(aktiv);
+      if (aktiv) aktiv.classList.remove('laeuft');
       aktiv = best;
       if (!best) return;
       if (!best.src) best.src = best.dataset.src;
-      best.addEventListener('playing', () => { if (best === aktiv) best.classList.add('laeuft'); }, { once: true });
-      best.play().catch(() => {});
+      if (best.complete && best.naturalWidth) zeige(best);
+      else best.addEventListener('load', () => zeige(best), { once: true });
     };
-    const vBeob = new IntersectionObserver(es => { es.forEach(e => anteil.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)); waehle(); },
+    const lBeob = new IntersectionObserver(es => { es.forEach(e => anteil.set(e.target.querySelector('.werk__lang'), e.isIntersecting ? e.intersectionRatio : 0)); waehle(); },
       { threshold: [0, .3, .6, .75, .9, 1] });
-    videos.forEach(v => vBeob.observe(v));
+    lange.forEach(b => lBeob.observe(b.parentElement));
   }
 
   /* Leistungen: Demo läuft einmal, sobald die Seite oben liegt */

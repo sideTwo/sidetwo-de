@@ -354,7 +354,7 @@ html.anfrage-offen { overflow: hidden; }
 .galerie__spur::-webkit-scrollbar { display: none; }
 .galerie__spur.zieht { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .galerie__spur.zieht a { pointer-events: none; }
-.galerie__spur img, .galerie__spur video { -webkit-user-drag: none; user-select: none; }
+.galerie__spur img { -webkit-user-drag: none; user-select: none; }
 .werk { position: relative; flex: none; width: min(62vw, 66vh * 1.6, 940px); display: grid; gap: 1rem; scroll-snap-align: start; }
 .werk__rahmen { position: relative; display: block; overflow: hidden; border-radius: 14px; background: #F4F2ED; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); text-decoration: none; transition: box-shadow .3s; }
 a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rgba(0, 0, 0, .8); }
@@ -362,13 +362,14 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 .werk__leiste i { position: absolute; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: #c8c3b8; }
 .werk__leiste i:nth-child(1) { left: 12px; } .werk__leiste i:nth-child(2) { left: 25px; } .werk__leiste i:nth-child(3) { left: 38px; }
 .werk__seite { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
-.werk__seite img, .werk__video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.werk__video { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
-.werk__video.laeuft { opacity: 1; }
+.werk__seite img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* Die ganze Kundenseite als scharfes Bild gleitet langsam von oben nach unten und zurück – kein Schnitt, kein Zoom.
+   Bild 1600 × 3000, Rahmen 16:10 → Weg = 1 − (1000 / 3000) = 66,67 % der Bildhöhe */
+.werk__seite .werk__lang { position: absolute; left: 0; top: 0; height: auto; object-fit: initial; opacity: 0; transition: opacity .6s; }
+.werk__seite .werk__lang.laeuft { opacity: 1; animation: gleiten 18s ease-in-out .6s infinite alternate; }
+@keyframes gleiten { 0%, 12% { transform: translateY(0); } 88%, 100% { transform: translateY(-66.667%); } }
 .werk__handy { position: absolute; right: -2.5%; bottom: 4.5rem; width: 15%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border: 4px solid #0a0e0f; border-radius: 18px; background: #fff; box-shadow: -12px 20px 40px -12px rgba(0, 0, 0, .8); }
 .werk__handy { transition: opacity .5s, transform .5s cubic-bezier(.2,.7,.2,1); }
-/* läuft das Highlight-Video, macht das Handy Platz – es würde Klicks im Video verdecken */
-.werk:has(.werk__video.laeuft) .werk__handy { opacity: 0; transform: translateY(14px); }
 .werk__info { display: flex; align-items: center; gap: 1rem; padding-right: 18%; }
 .werk__nr { color: var(--orange); font-size: .8rem; font-weight: 800; }
 .werk__info h3 { font-size: clamp(1.3rem, 2.2vw, 2rem); letter-spacing: -.035em; }
