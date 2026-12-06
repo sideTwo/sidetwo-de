@@ -678,3 +678,41 @@ p, li, summary { text-wrap: pretty; }
   .faecher__ich { display: block; left: auto; right: 0; width: 30%; border-radius: 14px; }
   .faecher__ich figcaption { left: 6px; right: 6px; bottom: 6px; padding: 4px 6px; font-size: .66rem; }
 }
+
+/* =========================================================================
+   Variante C · Feinschliff (2026-12-06): Intro, Zeilen aus der Maske,
+   Umblättern zu Unterseiten. Weiches Scrollen steckt in weich.js.
+   ========================================================================= */
+/* Überschriften steigen Zeile für Zeile aus einer Maske (ersetzt das Wort-Kippen) */
+.js .wortweise.ist-geteilt .wort { opacity: 1; transform: none; transition: none; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.js .wortweise.ist-geteilt .wort > span { display: inline-block; transform: translateY(110%); transition: transform 1s var(--ease); transition-delay: var(--v, 0ms); }
+.js .wortweise.ist-sichtbar .wort > span { transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .wortweise.ist-geteilt .wort > span { transform: none; transition: none; } }
+
+/* Intro: einmal pro Besuch, rund 1,5 s. Wortmarke steigt auf, dann hebt sich das Blatt nach oben weg. */
+.intro { display: none; }
+.mit-intro .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: .8rem; background: var(--petrol); color: var(--hell); pointer-events: none;
+  animation: intro-weg .9s cubic-bezier(.76, 0, .24, 1) .95s forwards; }
+.mit-intro .intro::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--orange); transform-origin: 0 50%; transform: scaleX(0); animation: intro-linie .8s var(--ease) .15s forwards; }
+.mit-intro .intro__marke { opacity: 0; animation: intro-blenden .3s ease .12s forwards; }
+.intro__marke { font-size: clamp(3rem, 9vw, 7rem); font-weight: 600; letter-spacing: -.055em; line-height: 1; overflow: hidden; padding-bottom: .08em; }
+.intro__marke b { display: inline-block; color: var(--orange); font-weight: 800; transform: translateY(105%); animation: intro-rein .7s var(--ease) .2s forwards; }
+.intro__zeile { color: var(--hell-2); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: 0; animation: intro-blenden .6s ease .45s forwards; }
+@keyframes intro-rein { to { transform: none; } }
+@keyframes intro-linie { to { transform: none; } }
+@keyframes intro-blenden { to { opacity: 1; } }
+@keyframes intro-weg { to { transform: translateY(-100%); visibility: hidden; } }
+/* Auftritt von Seite eins wartet, bis das Intro weg ist */
+.mit-intro.js .kopf { animation-delay: 1.35s; }
+.mit-intro.js .seite-eins__inhalt > :nth-child(1) { animation-delay: 1.45s; }
+.mit-intro.js .seite-eins__inhalt > :nth-child(2) { animation-delay: 1.55s; }
+.mit-intro.js .seite-eins__inhalt > :nth-child(3) { animation-delay: 1.75s; }
+.mit-intro.js .seite-eins__inhalt > :nth-child(4) { animation-delay: 1.9s; }
+.mit-intro.js .seite-eins__ecke { animation-delay: 2s, 3.2s; }
+
+/* Wechsel zu Impressum, Datenschutz & Co.: die alte Seite blättert weg */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { z-index: 2; transform-origin: 0 50%; animation: blatt-weg .7s cubic-bezier(.6, .05, .25, 1) both; }
+::view-transition-new(root) { z-index: 1; animation: none; }
+@keyframes blatt-weg { to { transform: perspective(1800px) rotateY(-80deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root) { animation: none; } }

@@ -195,7 +195,13 @@
     if (ruhig.matches || h.children.length) return;
     const worte = h.textContent.trim().split(/\s+/);
     h.setAttribute('aria-label', h.textContent.trim());
-    h.innerHTML = worte.map((w, i) => `<span class="wort" aria-hidden="true" style="--w:${i}">${w}</span>`).join(' ');
+    h.innerHTML = worte.map(w => `<span class="wort" aria-hidden="true"><span>${w}</span></span>`).join(' ');
+    // Zeile für Zeile: Wörter derselben Zeile starten fast gleichzeitig, jede Zeile etwas später
+    let zeile = -1, oben = null, inZeile = 0;
+    h.querySelectorAll('.wort').forEach(w => {
+      if (w.offsetTop !== oben) { oben = w.offsetTop; zeile++; inZeile = 0; }
+      w.style.setProperty('--v', `${zeile * 110 + inZeile++ * 30}ms`);
+    });
     h.classList.add('ist-geteilt');
   });
   einmal(document.querySelectorAll('.wortweise'), el => el.classList.add('ist-sichtbar'), { threshold: .4 });
