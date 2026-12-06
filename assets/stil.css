@@ -727,7 +727,7 @@ p, li, summary { text-wrap: pretty; }
 
 /* =================== Seite zwei: großer Bildschirm (2026-12-06) ===================
    Liegt beim Umblättern schräg im Raum und dreht sich mit --p fast gerade.
-   Darin laufen nacheinander die echten Highlights (Yabis-Bad, Politur, Felge). */
+   Darin laufen nacheinander die echten Highlights (Yabis-Bad, Politur, Memic-Planblätter). */
 @media (min-width: 701px) {
   .seite-zwei__raster { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
 }
