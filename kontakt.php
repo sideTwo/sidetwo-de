@@ -11,7 +11,7 @@ $DANKE_SEITE = 'danke.html';
 $MAX_PRO_STUNDE = 5;                    // bei Spam zuerst auf 2 senken
 $SPEICHER   = __DIR__ . '/.formular-tmp';
 $TOKEN_PFLICHT = false;                 // Formularseite heißt index.html – Token erst, wenn sie .php heißt
-$TELEFON    = '0176 56967856';
+$TELEFON    = '0155 65466995';
 
 $MAX_DATEIEN = 5;
 $MAX_BYTES   = 20 * 1024 * 1024;        // zusammen; upload_max_filesize/post_max_size im KAS prüfen

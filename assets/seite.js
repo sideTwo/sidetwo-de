@@ -266,7 +266,7 @@
   /* Anfrage */
   const form = document.getElementById('anfrage');
   if (!form) return;
-  const TEL = '0176 56967856';
+  const TEL = '0155 65466995';
   const schritte = [...form.querySelectorAll('[data-schritt]')];
   const status = form.querySelector('.anfrage__status');
   const nrAnzeige = form.querySelector('[data-schritt-nr]');
