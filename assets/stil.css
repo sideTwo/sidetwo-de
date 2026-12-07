@@ -808,3 +808,25 @@ p, li, summary { text-wrap: pretty; }
 .werk__vorher { color: var(--grau-2); font-size: clamp(.95rem, 1.05vw, 1.02rem); line-height: 1.45; }
 .werk__wandel .werk__daraus { color: var(--tinte); }
 @media (max-width: 700px) { .werk__wandel { gap: .3rem; padding-top: .7rem; } .werk__wandel .werk__marke--zwei { margin-top: .35rem; } .werk__vorher { font-size: .88rem; } }
+
+/* Leistungen 04.4: Preise als letzte Karte im Stapel (2026-12-07). Mitte petrol und „Empfohlen“. */
+.dienst--preise { padding: 88px 0 36px; background: var(--papier); color: var(--tinte); }
+.preise__kopf { display: grid; gap: .6rem; margin-bottom: clamp(1.4rem, 2.4vw, 2rem); }
+.preise__kopf h3 { max-width: 24ch; font-size: clamp(1.9rem, 3.4vw, 3rem); }
+.preise__raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.4rem); align-items: stretch; }
+.preis { position: relative; display: flex; flex-direction: column; gap: .65rem; padding: clamp(1.4rem, 2.2vw, 2rem); border-radius: 22px; background: var(--karte); box-shadow: 0 0 0 1px var(--linie), 0 24px 50px -36px rgba(18, 26, 27, .45); }
+.preis h4 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+.preis__fuer { color: var(--grau); font-size: 1rem; line-height: 1.45; }
+.preis__betrag { margin-top: .2rem; font-size: clamp(2.4rem, 3.6vw, 3.2rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+.preis__betrag small { font-size: .4em; font-weight: 700; letter-spacing: 0; vertical-align: .55em; margin-right: .15em; }
+.preis ul { display: grid; gap: .55rem; margin: .4rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--linie); list-style: none; }
+.preis li { position: relative; padding-left: 1.5rem; font-size: 1rem; line-height: 1.45; }
+.preis li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 800; }
+.preis--empfohlen { background: var(--petrol); color: var(--hell); box-shadow: 0 30px 60px -30px rgba(18, 26, 27, .7); }
+.preis--empfohlen .preis__fuer { color: var(--hell-2); }
+.preis--empfohlen ul { border-top-color: var(--linie-hell); }
+.preis__marke { position: absolute; top: -12px; right: 1.4rem; padding: 5px 12px; border-radius: 999px; background: var(--orange); color: var(--tinte); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.preise__fuss { max-width: 70ch; margin-top: clamp(1.2rem, 2.4vw, 1.8rem); color: var(--grau); font-size: .95rem; line-height: 1.5; }
+@media (max-width: 900px) {
+  .preise__raster { grid-template-columns: 1fr; }
+}
