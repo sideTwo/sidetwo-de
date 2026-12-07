@@ -863,3 +863,59 @@ p, li, summary { text-wrap: pretty; }
 .preise__immer li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 800; }
 @media (max-width: 900px) { .preise__immer ul { grid-template-columns: 1fr; } }
 .schirm__glut { will-change: opacity; } /* Blur nur einmal malen, beim Umblättern nur blenden */
+
+/* =================== Unterseite Restaurants: Lieferando-Rechner =================== */
+.lokal__kopf { padding: clamp(3rem, 7vw, 6rem) 0 clamp(2rem, 4vw, 3rem); }
+.lokal__kopf h1 { max-width: 16ch; font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: .98; letter-spacing: -.05em; }
+.lokal__lead { max-width: 52ch; margin-top: 1.4rem; color: var(--grau); font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+.rechner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(1rem, 2vw, 1.5rem); }
+.rechner__eingabe, .rechner__ergebnis { padding: clamp(1.5rem, 3vw, 2.6rem); border-radius: 22px; }
+.rechner__eingabe { background: var(--karte); box-shadow: 0 2px 0 var(--linie), 0 30px 60px -40px rgba(18, 26, 27, .4); }
+.rechner__eingabe h2 { margin-bottom: 1.8rem; font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -.03em; }
+.rechner__feld { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; font-weight: 700; }
+.rechner__feld output { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+/* Regler: großes Griffstück für Finger, Spur füllt sich orange (--fuell aus rechner.js) */
+.rechner__regler { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: .8rem 0 .2rem; background: transparent; cursor: pointer; }
+.rechner__regler::-webkit-slider-runnable-track { height: 10px; border-radius: 10px; background: linear-gradient(90deg, var(--orange) var(--fuell, 15%), var(--papier-2) var(--fuell, 15%)); }
+.rechner__regler::-moz-range-track { height: 10px; border-radius: 10px; background: var(--papier-2); }
+.rechner__regler::-moz-range-progress { height: 10px; border-radius: 10px; background: var(--orange); }
+.rechner__regler::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -12px; border: 3px solid var(--karte); border-radius: 50%; background: var(--tinte); box-shadow: 0 4px 12px rgba(18, 26, 27, .3); }
+.rechner__regler::-moz-range-thumb { width: 28px; height: 28px; border: 3px solid var(--karte); border-radius: 50%; background: var(--tinte); box-shadow: 0 4px 12px rgba(18, 26, 27, .3); }
+.rechner__regler:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 12px; }
+.rechner__skala { display: flex; justify-content: space-between; color: var(--grau); font-size: .85rem; }
+.rechner__wahl { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 2rem 0 0; padding: 0; border: 0; }
+.rechner__wahl legend { margin-bottom: .7rem; font-weight: 700; }
+.rechner__wahl label { position: relative; cursor: pointer; }
+.rechner__wahl input { position: absolute; opacity: 0; }
+.rechner__wahl label > span { display: grid; gap: .15rem; min-height: 64px; padding: .9rem 1rem; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--linie-2); color: var(--grau); font-size: .9rem; transition: background .2s, box-shadow .2s; }
+.rechner__wahl label > span b { color: var(--tinte); font-size: 1rem; }
+.rechner__wahl input:checked + span { background: var(--papier-2); box-shadow: inset 0 0 0 2px var(--tinte); }
+.rechner__wahl input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.rechner__ergebnis { display: grid; align-content: start; gap: .9rem; background: var(--petrol); color: var(--hell); }
+.rechner__marke { color: var(--orange); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.rechner__betrag { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.rechner__betrag span { font-size: clamp(3rem, 6vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.rechner__betrag small { color: var(--hell-2); font-size: 1rem; }
+.rechner__jahr { font-size: 1.2rem; }
+.rechner__jahr b { color: var(--orange); }
+.rechner__satz { color: var(--hell-2); }
+.rechner__klein { margin-top: .6rem; padding-top: .9rem; border-top: 1px solid var(--linie-hell); color: var(--hell-2); font-size: .82rem; }
+.lokal__beispiel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(2rem, 4vw, 3rem); }
+.lokal__bild { display: block; overflow: hidden; border-radius: 18px; box-shadow: 0 30px 60px -36px rgba(18, 26, 27, .5); }
+.lokal__bild img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
+.lokal__bild:hover img { transform: scale(1.03); }
+.lokal__beispiel h2 { margin-bottom: 1rem; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.035em; }
+.lokal__beispiel p:not(.seite-nr) { max-width: 46ch; margin-bottom: .8rem; color: var(--grau); }
+.lokal__link { display: inline-flex; min-height: 44px; align-items: center; color: var(--tinte); font-weight: 700; }
+.lokal__hinweis p { padding: 1.1rem 1.3rem; border-radius: 14px; background: var(--papier-2); box-shadow: inset 4px 0 0 var(--orange); }
+.lokal__schluss { margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: clamp(3rem, 6vw, 5rem) 0; }
+.lokal__schluss h2 { max-width: 18ch; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.045em; line-height: 1; }
+.lokal__schluss p { max-width: 48ch; margin: 1rem 0 1.8rem; color: var(--grau); }
+.lokal__knoepfe { display: flex; flex-wrap: wrap; gap: .8rem; }
+.lokal + .fuss { padding: 1rem 0 1.6rem; }
+@media (max-width: 900px) {
+  .rechner, .lokal__beispiel { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .rechner__wahl { grid-template-columns: 1fr; }
+}

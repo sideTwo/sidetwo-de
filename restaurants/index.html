@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eigene Bestellseite statt Lieferando – Rechner für Restaurants | sideTwo</title>
+<meta name="description" content="Wie viel Provision zahlt euer Restaurant im Monat an Lieferando? Umsatz einstellen und sehen, was über eine eigene Bestellseite bei euch bleibt. Von sideTwo aus Bürstadt.">
+<meta name="theme-color" content="#F2F4F1">
+<link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/stil.css?v=44">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="../" aria-label="sideTwo – Startseite">side<b>Two</b></a>
+  <nav class="kopf__nav" aria-label="Hauptmenü"><a href="../">Zur Startseite</a></nav>
+  <a class="knopf knopf--dunkel knopf--klein" href="../#kontakt">Projekt anfragen</a>
+</header>
+
+<main id="inhalt" class="lokal">
+  <section class="lokal__kopf">
+    <div class="rahmen">
+      <p class="seite-nr">Für Restaurants</p>
+      <h1>Bestellungen über die eigene Seite statt über Lieferando.</h1>
+      <p class="lokal__lead">Liefert ihr selbst, nimmt Lieferando 13 % von jeder Bestellung. Mit deren Fahrern sind es um die 30 %. Kommt die Bestellung über eure eigene Seite, bleibt das Geld bei euch.</p>
+    </div>
+  </section>
+
+  <section class="rahmen rechner" aria-labelledby="rechner-titel">
+    <div class="rechner__eingabe">
+      <h2 id="rechner-titel">Was kostet euch Lieferando?</h2>
+      <label class="rechner__feld" for="umsatz">
+        <span>Euer Umsatz über Lieferando im Monat</span>
+        <output id="umsatz-wert" for="umsatz">5.000 €</output>
+      </label>
+      <input class="rechner__regler" type="range" id="umsatz" min="500" max="30000" step="250" value="5000" aria-describedby="umsatz-wert">
+      <div class="rechner__skala" aria-hidden="true"><span>500 €</span><span>30.000 €</span></div>
+
+      <fieldset class="rechner__wahl">
+        <legend>Wer liefert?</legend>
+        <label><input type="radio" name="liefert" value="0.13" checked><span><b>Ihr selbst</b>13 % Provision</span></label>
+        <label><input type="radio" name="liefert" value="0.30"><span><b>Lieferando-Fahrer</b>um die 30 %</span></label>
+      </fieldset>
+    </div>
+
+    <div class="rechner__ergebnis" aria-live="polite">
+      <p class="rechner__marke">Geht an Lieferando</p>
+      <p class="rechner__betrag"><span id="monat">650 €</span><small>im Monat</small></p>
+      <p class="rechner__jahr">Das sind <b id="jahr">7.800 €</b> im Jahr.</p>
+      <p class="rechner__satz">Jede Bestellung, die über eure eigene Seite kommt statt über Lieferando, spart euch diesen Anteil.</p>
+      <p class="rechner__klein">Vereinfachte Rechnung mit der Provision vom Bestellwert, Stand 2026. Die genauen Sätze stehen in eurem Vertrag mit Lieferando, dazu kommen dort oft weitere Gebühren.</p>
+    </div>
+  </section>
+
+  <section class="rahmen lokal__beispiel" aria-labelledby="beispiel-titel">
+    <a class="lokal__bild" href="https://da-nico.de/" target="_blank" rel="noopener"><img src="../assets/img/projekte/danico.webp" width="1600" height="1000" alt="Startseite von da nico mit Speisekarte" loading="lazy"></a>
+    <div>
+      <p class="seite-nr">Beispiel · da nico</p>
+      <h2 id="beispiel-titel">Bestellen ohne Kundenkonto.</h2>
+      <p>da nico hatte vorher keine Webseite. Jetzt gibt es eine Speisekarte mit Suche und Warenkorb, bestellt wird einfach per WhatsApp. Kein Konto, kein Passwort, damit kommen gerade ältere Gäste oft nicht klar.</p>
+      <p>Seitdem kommen regelmäßig Bestellungen über die eigene Seite.</p>
+      <a class="lokal__link" href="https://da-nico.de/" target="_blank" rel="noopener">da-nico.de ansehen ↗</a>
+    </div>
+  </section>
+
+  <section class="rahmen lokal__hinweis">
+    <p><b>Gut zu wissen:</b> Restaurant-Seiten baue ich nur für Halal-Restaurants.</p>
+  </section>
+
+  <section class="lokal__schluss">
+    <div class="rahmen">
+      <h2>Rechnen wir es für euer Restaurant durch.</h2>
+      <p>Ich komme vorbei, schaue mir eure Karte an und sage euch, was eine eigene Bestellseite kostet.</p>
+      <div class="lokal__knoepfe">
+        <a class="knopf knopf--orange" href="tel:+4915565466995">0155 65466995 anrufen</a>
+        <a class="knopf knopf--dunkel" href="../#kontakt">Projekt anfragen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss"><div class="rahmen"><p class="fuss__unten">© 2026 sideTwo · Bilal Altuntas · Nibelungenstraße 76, 68642 Bürstadt · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></div></footer>
+<script src="../assets/rechner.js?v=1" defer></script>
+</body>
+</html>
