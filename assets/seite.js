@@ -65,20 +65,70 @@
     }
 
     if (!ruhig.matches) {
-      let geplant = false;
-      const weich = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
-      const update = () => {
-        geplant = false;
-        const weg = blatt.offsetHeight - innerHeight;
-        const p = weich(Math.min(1, Math.max(0, -blatt.getBoundingClientRect().top / weg)));
+      /* Weiches Papier: Das Blatt wird beim Umblättern in schmale Streifen geteilt. Jeder hängt am vorigen und knickt ein
+         paar Grad weiter, so läuft die freie Kante voraus und das Blatt biegt sich. Die Streifen sind stumme Kopien. */
+      const seiteEins = blatt.querySelector('.seite-eins');
+      const vorne = seiteEins.querySelector('.seite-eins__vorne');
+      const N = innerWidth < 700 ? 6 : 9, KURVE = innerWidth < 700 ? 48 : 64;
+      let streifen = null;
+      const masse = () => seiteEins.style.setProperty('--bw', seiteEins.offsetWidth + 'px');
+      seiteEins.style.setProperty('--n', N);
+      const bauen = () => {
+        streifen = [];
+        let eltern = seiteEins;
+        for (let k = 1; k < N; k++) {
+          const s = document.createElement('div');
+          s.className = 'streifen'; s.setAttribute('aria-hidden', 'true'); s.inert = true; s.style.setProperty('--k', k);
+          const v = document.createElement('div'); v.className = 'streifen__vorne';
+          const kopie = vorne.cloneNode(true);
+          kopie.querySelector('[data-umblaettern]')?.removeAttribute('data-umblaettern');
+          kopie.querySelectorAll('.wort-akzent').forEach(a => a.classList.add('ist-gezogen'));
+          const schatten = document.createElement('i'); schatten.className = 'streifen__schatten';
+          v.append(kopie, schatten);
+          const h = document.createElement('div'); h.className = 'streifen__hinten';
+          s.append(v, h); eltern.append(s); eltern = s; streifen.push(s);
+        }
+      };
+      const summe = N * (N - 1) / 2;
+      const zeichnen = p => {
         blatt.style.setProperty('--p', p.toFixed(4));
         blatt.classList.toggle('ist-umgeblaettert', p > .995);
+        const biegt = p > .0005 && p < .995;
+        if (biegt && !streifen) bauen();
+        blatt.classList.toggle('biegt', biegt);
+        if (biegt) {
+          // Kante hebt sich zuerst (Spitze bei ~37 %), am Ende liegt das Blatt wieder glatt
+          const bogen = KURVE * Math.sin(Math.PI * p ** .7);
+          let knick = 0, schattenAlt = 0;
+          streifen.forEach((s, i) => {
+            const w = -bogen * (i + 1) / summe;
+            knick += w;
+            const schatten = .5 * (1 - Math.cos(knick * Math.PI / 180));
+            s.style.transform = `rotateY(${w.toFixed(2)}deg)`;
+            s.style.setProperty('--a', schattenAlt.toFixed(3));
+            s.style.setProperty('--b', schatten.toFixed(3));
+            schattenAlt = schatten;
+          });
+        }
         if (p > .8 && akzentZwei && !akzentZwei.classList.contains('ist-gezogen')) akzentZwei.classList.add('ist-gezogen');
         if (p > .04) schirmAn();
       };
-      addEventListener('scroll', () => { if (!geplant) { geplant = true; requestAnimationFrame(update); } }, { passive: true });
-      addEventListener('resize', update);
-      update();
+      // Nachlauf: --p folgt dem Scrollen weich statt in Mausrad-Sprüngen
+      const weich = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+      const ziel = () => Math.min(1, Math.max(0, -blatt.getBoundingClientRect().top / (blatt.offsetHeight - innerHeight)));
+      let jetzt = ziel(), geplant = false;
+      const schritt = () => {
+        const z = ziel();
+        jetzt += (z - jetzt) * .14;
+        if (Math.abs(z - jetzt) < .0005) jetzt = z;
+        zeichnen(weich(jetzt));
+        fortschritt();
+        if (jetzt !== z) requestAnimationFrame(schritt); else geplant = false;
+      };
+      addEventListener('scroll', () => { if (!geplant) { geplant = true; requestAnimationFrame(schritt); } }, { passive: true });
+      addEventListener('resize', () => { masse(); jetzt = ziel(); zeichnen(weich(jetzt)); });
+      masse();
+      zeichnen(weich(jetzt));
       // Wer per Tastatur in Seite zwei springt, bekommt sie sofort aufgeblättert
       seiteZwei.addEventListener('focusin', () => { if (scrollY < ende() - 2) scrollTo({ top: ende(), behavior: 'auto' }); });
     }
