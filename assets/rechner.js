@@ -1,4 +1,4 @@
-/* Lieferando-Rechner (restaurants/): Monatsumsatz × Provision. Ohne JS stehen die Werte für 5.000 € und 13 % schon im HTML. */
+/* Lieferando-Rechner (restaurants/): Monatsumsatz × Provision. Ohne JS stehen die Werte für 2.000 € und 13 % schon im HTML. */
 (() => {
   const regler = document.getElementById('umsatz');
   if (!regler) return;
