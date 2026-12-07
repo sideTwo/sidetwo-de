@@ -68,9 +68,18 @@
       /* Weiches Papier: Das Blatt wird beim Umblättern in schmale Streifen geteilt. Jeder knickt ein paar Grad weiter als
          der vorige, so läuft die freie Kante voraus und das Blatt biegt sich. Die Streifen sind stumme Kopien und liegen
          alle flach nebeneinander in einer 3D-Ebene (nicht ineinander verschachtelt – das zerlegt Chrome in Treppen).
-         Lage und Winkel jedes Streifens rechnet JS aus. */
+         Lage und Winkel jedes Streifens rechnet JS aus.
+         Tempo: Pro Bild nur transform und opacity direkt am Element setzen. Eine CSS-Variable am Blatt würde den Stil
+         aller Kopien neu berechnen und die Schatten neu malen lassen → niedrige FPS in Chrome. */
       const seiteEins = blatt.querySelector('.seite-eins');
       const vorne = seiteEins.querySelector('.seite-eins__vorne');
+      const lichter = [vorne.querySelector('.seite-eins__licht')];
+      const schatten2 = (f) => {
+        const g = document.createElement('i'); g.className = 'streifen__grund';
+        const v = document.createElement('i'); v.className = 'streifen__verlauf';
+        f.append(g, v);
+        return [g, v];
+      };
       const N = innerWidth < 700 ? 6 : 9, KURVE = innerWidth < 700 ? 48 : 64;
       let streifen = null, sw = 0;
       const masse = () => { sw = seiteEins.offsetWidth / N; seiteEins.style.setProperty('--bw', seiteEins.offsetWidth + 'px'); };
@@ -88,29 +97,35 @@
           const kopie = vorne.cloneNode(true);
           kopie.querySelector('[data-umblaettern]')?.removeAttribute('data-umblaettern');
           kopie.querySelectorAll('.wort-akzent').forEach(a => a.classList.add('ist-gezogen'));
-          const schatten = document.createElement('i'); schatten.className = 'streifen__schatten';
-          v.append(kopie, schatten);
-          streifen.push([v, flaeche(k, 'hinten')]);
+          lichter.push(kopie.querySelector('.seite-eins__licht'));
+          v.append(kopie);
+          const h = flaeche(k, 'hinten');
+          streifen.push({ v, h, sv: schatten2(v), sh: schatten2(h) });
         }
       };
       const summe = N * (N - 1) / 2, grad = Math.PI / 180;
       const zeichnen = p => {
-        blatt.style.setProperty('--p', p.toFixed(4));
+        blatt.wert = p;
+        seiteZwei.style.setProperty('--p', p.toFixed(4));
+        seiteEins.style.transform = `rotateY(${(p * -96).toFixed(2)}deg)`;
         blatt.classList.toggle('ist-umgeblaettert', p > .995);
         const biegt = p > .0005 && p < .995;
         if (biegt && !streifen) bauen();
         blatt.classList.toggle('biegt', biegt);
+        const licht = Math.min(1, p * 1.4).toFixed(3);
+        lichter.forEach(l => { if (l) l.style.opacity = licht; });
         if (biegt) {
           // Kante hebt sich zuerst (Spitze bei ~37 %), am Ende liegt das Blatt wieder glatt
           const bogen = KURVE * Math.sin(Math.PI * p ** .7);
           let knick = 0, x = sw, z = 0, schattenAlt = 0;
-          streifen.forEach(([v, h], i) => {
+          streifen.forEach(({ v, h, sv, sh }, i) => {
             knick += bogen * (i + 1) / summe;
             const schatten = .5 * (1 - Math.cos(knick * grad));
             const lage = `translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${(-knick).toFixed(2)}deg)`;
             v.style.transform = lage;
             h.style.transform = `${lage} translateX(${sw.toFixed(2)}px) rotateY(180deg)`;
-            for (const f of [v, h]) { f.style.setProperty('--a', schattenAlt.toFixed(3)); f.style.setProperty('--b', schatten.toFixed(3)); }
+            // Schatten als Verlauf von „Ende voriger Streifen“ zu „Ende dieser Streifen“: Fläche + Verlauf, beide nur opacity
+            for (const [g, vl] of [sv, sh]) { g.style.opacity = schattenAlt.toFixed(3); vl.style.opacity = (schatten - schattenAlt).toFixed(3); }
             schattenAlt = schatten;
             x += sw * Math.cos(knick * grad);
             z += sw * Math.sin(knick * grad);
@@ -125,10 +140,10 @@
       let jetzt = ziel(), geplant = false;
       const schritt = () => {
         const z = ziel();
-        jetzt += (z - jetzt) * .14;
+        jetzt += (z - jetzt) * .2;
         if (Math.abs(z - jetzt) < .0005) jetzt = z;
+        fortschritt(); // erst messen, dann schreiben – sonst erzwingt Chrome jedes Bild eine Stil-Neuberechnung
         zeichnen(weich(jetzt));
-        fortschritt();
         if (jetzt !== z) requestAnimationFrame(schritt); else geplant = false;
       };
       addEventListener('scroll', () => { if (!geplant) { geplant = true; requestAnimationFrame(schritt); } }, { passive: true });
@@ -172,7 +187,7 @@
       ablauf.style.setProperty('--p', ruhig.matches ? 1 : p.toFixed(4));
     }
     if (kopf) {
-      const blattP = blatt ? (ruhig.matches ? 1 : parseFloat(blatt.style.getPropertyValue('--p')) || 0) : 1;
+      const blattP = blatt ? (ruhig.matches ? 1 : (blatt.wert || 0)) : 1;
       const yKopf = kopfH / 2, yFolio = innerHeight * .4;
       let dunkel = false, s = 0;
       zonen.forEach((z, i) => { if (zRects[i].top <= yKopf && zRects[i].bottom > yKopf) dunkel = z.dataset.zone === 'blatt' ? blattP > .45 : z.dataset.zone === 'dunkel'; });
