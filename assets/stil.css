@@ -508,6 +508,14 @@ a.werk__rahmen:hover { box-shadow: 0 0 0 3px var(--orange), 0 40px 80px -40px rg
 .deck__knopf--vor { background: var(--tinte); color: var(--papier); box-shadow: none; }
 .deck__stand { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--grau); }
 .deck__stand b { color: var(--tinte); }
+/* Uhr unter „1 / 6“: läuft so lange, wie man zum Lesen der Karte braucht; ihr Ende blättert weiter (seite.js) */
+.deck__stand { position: relative; }
+.deck__uhr { position: absolute; left: 0; right: 0; bottom: -9px; height: 2px; border-radius: 2px; background: var(--linie); overflow: hidden; }
+.deck__uhr::after { content: ""; position: absolute; inset: 0; background: var(--orange); transform-origin: 0 50%; transform: scaleX(0); }
+.deck__uhr.laeuft::after { animation: deck-uhr var(--dauer, 8s) linear forwards; }
+.stimmen.pausiert .deck__uhr::after { animation-play-state: paused; }
+@keyframes deck-uhr { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .deck__uhr { display: none; } }
 .deck { position: relative; height: clamp(360px, 52vh, 440px); touch-action: pan-y; }
 .zitat { --n: 0; position: absolute; inset: 0 8% 0 0; display: grid; align-content: space-between; gap: 1.2rem; margin: 0; padding: clamp(1.6rem, 3vw, 2.6rem); border-radius: 22px; background: var(--karte); box-shadow: 0 2px 0 var(--linie), 0 30px 60px -36px rgba(18, 26, 27, .45); --ecke-grund: var(--papier-2);
   z-index: calc(10 - var(--n)); opacity: clamp(0, 3.5 - var(--n), 1);

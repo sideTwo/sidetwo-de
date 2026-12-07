@@ -348,7 +348,28 @@
     const karten = [...deck.querySelectorAll('.zitat')];
     const nrFeld = document.querySelector('[data-deck-nr]');
     let reihe = karten.map((_, i) => i), sperre = false;
-    const ordnen = () => { reihe.forEach((k, n) => { karten[k].style.setProperty('--n', n); karten[k].setAttribute('aria-hidden', n ? 'true' : 'false'); }); if (nrFeld) nrFeld.textContent = reihe[0] + 1; };
+    /* Automatisch weiter: Lesezeit nach Wortzahl (2 s + 0,28 s pro Wort, 5–15 s). Die Uhr unter „1 / 6“ ist eine
+       CSS-Animation, ihr Ende blättert weiter. Pause, solange die Maus auf dem Stapel liegt, etwas fokussiert ist
+       oder der Abschnitt nicht im Bild ist. Bei reduzierter Bewegung kein Automatismus. */
+    const stimmen = deck.closest('.stimmen'), uhr = document.querySelector('.deck__uhr'), stand = document.querySelector('.deck__stand');
+    const lesezeit = karten.map(k => { const w = (k.querySelector('blockquote')?.textContent || '').trim().split(/\s+/).length; return Math.min(15, Math.max(5, 2 + w * .28)); });
+    const automatisch = uhr && !ruhig.matches;
+    const uhrStart = () => { if (!automatisch) return; uhr.classList.remove('laeuft'); uhr.style.setProperty('--dauer', lesezeit[reihe[0]].toFixed(1) + 's'); void uhr.offsetWidth; uhr.classList.add('laeuft'); };
+    const ordnen = () => { reihe.forEach((k, n) => { karten[k].style.setProperty('--n', n); karten[k].setAttribute('aria-hidden', n ? 'true' : 'false'); }); if (nrFeld) nrFeld.textContent = reihe[0] + 1; uhrStart(); };
+    if (automatisch) {
+      const pause = { bild: true, maus: false, fokus: false };
+      const setzen = () => stimmen.classList.toggle('pausiert', pause.bild || pause.maus || pause.fokus);
+      stimmen.classList.add('pausiert');
+      if (io) new IntersectionObserver(([e]) => { pause.bild = !e.isIntersecting; setzen(); }, { threshold: .4 }).observe(deck); else { pause.bild = false; setzen(); }
+      deck.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { pause.maus = true; setzen(); } });
+      deck.addEventListener('pointerleave', () => { pause.maus = false; setzen(); });
+      // nur Tastatur-Fokus pausiert; nach einem Mausklick auf die Pfeile läuft es weiter
+      stimmen.addEventListener('focusin', e => { pause.fokus = e.target.matches(':focus-visible'); setzen(); });
+      stimmen.addEventListener('focusout', () => { pause.fokus = false; setzen(); });
+      // Beim automatischen Weiterblättern nichts vorlesen, nur bei Klicks
+      uhr.addEventListener('animationend', () => { stand.setAttribute('aria-live', 'off'); vor(); });
+      stimmen.addEventListener('click', e => { if (e.target.closest('[data-deck]')) stand.setAttribute('aria-live', 'polite'); });
+    }
     const vor = () => {
       if (sperre) return; sperre = true;
       const oben = karten[reihe[0]]; oben.classList.add('fliegt');
