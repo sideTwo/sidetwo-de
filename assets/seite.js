@@ -318,6 +318,27 @@
   /* Leistungen: Demo läuft einmal, sobald die Seite oben liegt */
   einmal(document.querySelectorAll('.demo'), el => el.classList.add('spielt'), { threshold: .55 });
 
+  /* Leistung Webseiten: Fenster und Handy kippen leicht mit der Maus (nur mit Maus, nur transform über --kx/--ky) */
+  const kipp = document.querySelector('.demo-web');
+  if (kipp && !ruhig.matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const flaeche = kipp.closest('.dienst') || kipp.parentElement;
+    let zx = 0, zy = 0, x = 0, y = 0, laeuft = false;
+    const schritt = () => {
+      x += (zx - x) * .08; y += (zy - y) * .08;
+      kipp.style.setProperty('--kx', x.toFixed(2) + 'deg');
+      kipp.style.setProperty('--ky', y.toFixed(2) + 'deg');
+      if (Math.abs(zx - x) > .01 || Math.abs(zy - y) > .01) requestAnimationFrame(schritt); else laeuft = false;
+    };
+    const los = () => { if (!laeuft) { laeuft = true; requestAnimationFrame(schritt); } };
+    flaeche.addEventListener('pointermove', e => {
+      const r = kipp.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2 + 200)));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2 + 200)));
+      zy = nx * 9; zx = -ny * 7; los();
+    });
+    flaeche.addEventListener('pointerleave', () => { zx = 0; zy = 0; los(); });
+  }
+
   /* Überschriften Wort für Wort */
   document.querySelectorAll('.wortweise').forEach(h => {
     if (ruhig.matches || h.children.length) return;
