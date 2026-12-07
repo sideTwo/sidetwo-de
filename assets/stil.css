@@ -810,7 +810,7 @@ p, li, summary { text-wrap: pretty; }
 @media (max-width: 700px) { .werk__wandel { gap: .3rem; padding-top: .7rem; } .werk__wandel .werk__marke--zwei { margin-top: .35rem; } .werk__vorher { font-size: .88rem; } }
 
 /* Leistungen 04.4: Preise als letzte Karte im Stapel (2026-12-07). Mitte petrol und „Empfohlen“. */
-.dienst--preise { padding: 88px 0 36px; background: var(--papier); color: var(--tinte); }
+.dienst--preise { position: relative; padding: 88px 0 48px; background: var(--papier); color: var(--tinte); } /* letzte Karte: höher als ein Bildschirm, daher nicht sticky */
 .preise__kopf { display: grid; gap: .6rem; margin-bottom: clamp(1.4rem, 2.4vw, 2rem); }
 .preise__kopf h3 { max-width: 24ch; font-size: clamp(1.9rem, 3.4vw, 3rem); }
 .preise__raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.4rem); align-items: stretch; }
@@ -830,3 +830,10 @@ p, li, summary { text-wrap: pretty; }
 @media (max-width: 900px) {
   .preise__raster { grid-template-columns: 1fr; }
 }
+.preise__immer { margin-top: clamp(1rem, 2vw, 1.4rem); padding: clamp(1.2rem, 2vw, 1.6rem) clamp(1.4rem, 2.2vw, 2rem); border-radius: 22px; background: var(--papier-2); }
+.preise__immer-titel { margin-bottom: .8rem; color: var(--grau); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.preise__immer ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem 1.6rem; margin: 0; padding: 0; list-style: none; }
+.preise__immer li { position: relative; padding-left: 1.5rem; font-size: .98rem; line-height: 1.45; color: var(--grau); }
+.preise__immer li b { color: var(--tinte); }
+.preise__immer li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 800; }
+@media (max-width: 900px) { .preise__immer ul { grid-template-columns: 1fr; } }
