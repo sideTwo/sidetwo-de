@@ -8,6 +8,8 @@
   --papier: #F2F4F1;
   --papier-2: #E7ECE8;
   --karte: #FAFBF9;
+  --blatt: #F3EFE7;       /* Hero-Blatt: warmes Papier statt kühlem Weiß */
+  --blatt-licht: #F8F5EF;
   --tinte: #121A1B;
   --grau: #4F5B58;
   --grau-2: #7A8582;
@@ -292,14 +294,14 @@ html.anfrage-offen { overflow: hidden; }
 .seite-eins { position: absolute; inset: 0; z-index: 2; transform-origin: 0 50%; transform-style: preserve-3d; transform: rotateY(calc(var(--p) * -96deg)); will-change: transform; }
 .blatt.ist-umgeblaettert .seite-eins { visibility: hidden; }
 .seite-eins__vorne, .seite-eins__hinten { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.seite-eins__vorne { display: flex; align-items: center; background: radial-gradient(90% 80% at 0% 0%, #F8F9F6, transparent 60%), repeating-linear-gradient(0deg, rgba(18, 26, 27, .035) 0 1px, transparent 1px 38px), var(--papier); box-shadow: inset -1px 0 0 var(--linie); }
+.seite-eins__vorne { display: flex; align-items: center; background: radial-gradient(90% 80% at 0% 0%, var(--blatt-licht), transparent 60%), repeating-linear-gradient(0deg, rgba(60, 45, 25, .04) 0 1px, transparent 1px 38px), var(--blatt); box-shadow: inset -1px 0 0 var(--linie); }
 .seite-eins__inhalt { padding-top: 64px; }
 .seite-eins__titel { max-width: 11ch; font-size: clamp(3.2rem, 8vw, 8rem); font-weight: 600; letter-spacing: -.055em; line-height: .93; isolation: isolate; }
 .seite-eins__lead { max-width: 38ch; margin-top: 1.6rem; color: var(--grau); font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
 .seite-eins__hinweis { display: flex; align-items: center; gap: .6rem; margin-top: 2.4rem; color: var(--grau-2); font-size: .9rem; font-weight: 700; }
 .seite-eins__hinweis span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--linie-2); color: var(--tinte); }
 .seite-eins__licht { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent 30%, rgba(18, 26, 27, .32)); opacity: calc(var(--p) * 1.4); }
-.seite-eins__hinten { transform: rotateY(180deg); display: grid; place-items: center; background: linear-gradient(270deg, #D6DDD8, #ECEFEC 70%); }
+.seite-eins__hinten { transform: rotateY(180deg); display: grid; place-items: center; background: linear-gradient(270deg, #DDD6CA, #EEEAE2 70%); }
 .seite-eins__hinten span { color: rgba(18, 26, 27, .09); font-size: clamp(5rem, 18vw, 16rem); font-weight: 800; letter-spacing: -.07em; }
 .seite-eins__hinten b { color: rgba(239, 158, 57, .3); font-weight: 800; }
 /* Weiches Papier: seite.js hängt N Streifen ineinander, jeder knickt ein Stück weiter (Kurve statt Brett).
@@ -315,7 +317,7 @@ html.anfrage-offen { overflow: hidden; }
 .streifen__grund, .streifen__verlauf { position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: opacity; }
 .streifen__grund { background: #121A1B; }
 .streifen__verlauf { background: linear-gradient(90deg, transparent, #121A1B); }
-.streifen--hinten { background: #E2E7E3; }
+.streifen--hinten { background: #E7E2D8; }
 .streifen--hinten .streifen__verlauf { background: linear-gradient(270deg, transparent, #121A1B); }
 .seite-eins__licht { will-change: opacity; }
 
@@ -587,6 +589,7 @@ p, li, summary { text-wrap: pretty; }
 /* Kopf: wird über dunklen Seiten dunkel, zeigt die aktuelle Seite wie ein Kolumnentitel */
 .kopf { transition: background-color .4s, box-shadow .4s; }
 .kopf .marke, .kopf__nav a { transition: color .3s; }
+.kopf.ist-blatt { background: rgba(243, 239, 231, .96); } /* über dem warmen Hero-Blatt */
 .kopf.ist-dunkel { background: rgba(17, 25, 26, .92); box-shadow: 0 1px 0 var(--linie-hell); }
 .kopf.ist-dunkel .marke { color: var(--hell); }
 .kopf.ist-dunkel .kopf__nav a { color: var(--hell-2); }

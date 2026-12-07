@@ -188,7 +188,7 @@
   const folio = kopf && kopf.querySelector('.kopf__folio');
   const menue = { 2: '#arbeiten', 3: '#leistungen', 4: '#ablauf', 5: '#stimmen' };
   const menueLinks = kopf ? [...kopf.querySelectorAll('.kopf__nav a')] : [];
-  let kopfDunkel = null, folioAlt = -1;
+  let kopfDunkel = null, kopfBlatt = null, folioAlt = -1;
   function fortschritt() {
     // erst alles messen, dann schreiben (kein Layout-Hin-und-Her)
     const zRects = zonen.map(z => z.getBoundingClientRect());
@@ -203,8 +203,9 @@
     if (kopf) {
       const blattP = blatt ? (ruhig.matches ? 1 : (blatt.wert || 0)) : 1;
       const yKopf = kopfH / 2, yFolio = innerHeight * .4;
-      let dunkel = false, s = 0;
-      zonen.forEach((z, i) => { if (zRects[i].top <= yKopf && zRects[i].bottom > yKopf) dunkel = z.dataset.zone === 'blatt' ? blattP > .45 : z.dataset.zone === 'dunkel'; });
+      let dunkel = false, aufBlatt = false, s = 0;
+      zonen.forEach((z, i) => { if (zRects[i].top <= yKopf && zRects[i].bottom > yKopf) { dunkel = z.dataset.zone === 'blatt' ? blattP > .45 : z.dataset.zone === 'dunkel'; aufBlatt = z.dataset.zone === 'blatt' && !dunkel; } });
+      if (aufBlatt !== kopfBlatt) { kopfBlatt = aufBlatt; kopf.classList.toggle('ist-blatt', aufBlatt); }
       folios.forEach((f, i) => { if (fRects[i].top <= yFolio && fRects[i].bottom > yFolio) s = f.dataset.folio === 'blatt' ? (blattP > .5 ? 1 : 0) : +f.dataset.folio; });
       if (dunkel !== kopfDunkel) { kopfDunkel = dunkel; kopf.classList.toggle('ist-dunkel', dunkel); }
       if (s !== folioAlt) {
