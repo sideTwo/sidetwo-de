@@ -81,6 +81,19 @@
         return [g, v];
       };
       const N = innerWidth < 700 ? 6 : 9, KURVE = innerWidth < 700 ? 48 : 64;
+      /* Ohne Grafikbeschleunigung (Chrome-Schalter aus, alte Firmen-PCs) ruckeln die Streifen. Dann bleibt es beim
+         einfachen Umblättern als ganzes Blatt. failIfMajorPerformanceCaveat liefert null, wenn nur Software rendert. */
+      let mitGrafikkarte = null; // erst beim ersten Umblättern prüfen, nicht beim Laden
+      const grafikkarteDa = () => {
+        try {
+          const gl = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+          if (!gl) return false;
+          const info = gl.getExtension('WEBGL_debug_renderer_info');
+          const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+          gl.getExtension('WEBGL_lose_context')?.loseContext();
+          return !/swiftshader|llvmpipe|software|basic render/i.test(name);
+        } catch (e) { return false; }
+      };
       let streifen = null, sw = 0;
       const masse = () => { sw = seiteEins.offsetWidth / N; seiteEins.style.setProperty('--bw', seiteEins.offsetWidth + 'px'); };
       seiteEins.style.setProperty('--n', N);
@@ -109,7 +122,8 @@
         seiteZwei.style.setProperty('--p', p.toFixed(4));
         seiteEins.style.transform = `rotateY(${(p * -96).toFixed(2)}deg)`;
         blatt.classList.toggle('ist-umgeblaettert', p > .995);
-        const biegt = p > .0005 && p < .995;
+        if (mitGrafikkarte === null && p > .0005) mitGrafikkarte = grafikkarteDa();
+        const biegt = !!mitGrafikkarte && p > .0005 && p < .995;
         if (biegt && !streifen) bauen();
         blatt.classList.toggle('biegt', biegt);
         const licht = Math.min(1, p * 1.4).toFixed(3);
