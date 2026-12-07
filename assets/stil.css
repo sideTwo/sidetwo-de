@@ -800,7 +800,11 @@ p, li, summary { text-wrap: pretty; }
 }
 @media (prefers-reduced-motion: reduce) { .seite-zwei::before { transform: none; } }
 
-/* Galerie: Vorher-Zeile unter „Die Webseite“ (Bilal, 2026-12-07) */
-.werk__vorher { display: flex; gap: .6rem; align-items: baseline; color: var(--grau-2); font-size: .88rem; line-height: 1.4; }
-.werk__vorher b { flex: none; padding: 2px 7px; border-radius: 5px; background: rgba(18, 26, 27, .07); color: var(--tinte); font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-@media (max-width: 700px) { .werk__vorher { font-size: .8rem; } }
+/* Galerie: oben die Idee, unten Seite eins · Vorher → Seite zwei · Jetzt (Bilal, 2026-12-07).
+   Vorher gedämpft, Jetzt kräftig. Ohne bekannte Ausgangslage nur „Seite zwei · Jetzt“ – nichts erfinden. */
+.werk__marke--idee::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--orange); }
+.werk__wandel { display: grid; gap: .4rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--linie); }
+.werk__wandel .werk__marke--zwei { margin-top: .55rem; padding-top: 0; border-top: 0; }
+.werk__vorher { color: var(--grau-2); font-size: clamp(.95rem, 1.05vw, 1.02rem); line-height: 1.45; }
+.werk__wandel .werk__daraus { color: var(--tinte); }
+@media (max-width: 700px) { .werk__wandel { gap: .3rem; padding-top: .7rem; } .werk__wandel .werk__marke--zwei { margin-top: .35rem; } .werk__vorher { font-size: .88rem; } }
