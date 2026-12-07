@@ -305,15 +305,14 @@ html.anfrage-offen { overflow: hidden; }
 /* Weiches Papier: seite.js hängt N Streifen ineinander, jeder knickt ein Stück weiter (Kurve statt Brett).
    Streifen 0 ist das echte Blatt, beim Biegen auf die erste Streifenbreite beschnitten. */
 .seite-eins { --sw: calc(var(--bw, 100vw) / var(--n, 9)); }
-.streifen { display: none; position: absolute; top: 0; left: var(--sw); width: var(--sw); height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
+.streifen { display: none; position: absolute; top: 0; left: 0; width: calc(var(--sw) + 1px); height: 100%; overflow: hidden; transform-origin: 0 50%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .blatt.biegt .streifen { display: block; }
 .blatt.biegt .seite-eins > .seite-eins__vorne { clip-path: inset(0 calc(100% - var(--sw) - 1px) 0 0); }
 .blatt.biegt .seite-eins > .seite-eins__hinten { clip-path: inset(0 0 0 calc(100% - var(--sw) - 1px)); }
-.streifen__vorne, .streifen__hinten { position: absolute; top: 0; left: -.5px; width: calc(var(--sw) + 1px); height: 100%; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.streifen__vorne * { animation: none !important; } /* Kopien sollen nicht erneut einblenden */
-.streifen__vorne .seite-eins__vorne { right: auto; left: calc(.5px - var(--sw) * var(--k)); width: var(--bw); }
+.streifen--vorne * { animation: none !important; } /* Kopien sollen nicht erneut einblenden */
+.streifen--vorne .seite-eins__vorne { right: auto; left: calc(var(--sw) * var(--k) * -1); width: var(--bw); }
 .streifen__schatten { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(18, 26, 27, var(--a, 0)), rgba(18, 26, 27, var(--b, 0))); }
-.streifen__hinten { transform: rotateY(180deg); background: linear-gradient(270deg, rgba(18, 26, 27, var(--a, 0)), rgba(18, 26, 27, var(--b, 0))), #E2E7E3; }
+.streifen--hinten { background: linear-gradient(270deg, rgba(18, 26, 27, var(--a, 0)), rgba(18, 26, 27, var(--b, 0))), #E2E7E3; }
 
 /* Eselsohr unten rechts = Griff zum Umblättern (orange Klappe, darunter blitzt Seite zwei durch) */
 .seite-eins__ecke { position: absolute; right: 0; bottom: 0; width: clamp(96px, 11vw, 160px); aspect-ratio: 1; padding: 0; border: 0; cursor: pointer; transform-origin: 100% 100%;

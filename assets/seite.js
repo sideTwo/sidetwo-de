@@ -65,31 +65,35 @@
     }
 
     if (!ruhig.matches) {
-      /* Weiches Papier: Das Blatt wird beim Umblättern in schmale Streifen geteilt. Jeder hängt am vorigen und knickt ein
-         paar Grad weiter, so läuft die freie Kante voraus und das Blatt biegt sich. Die Streifen sind stumme Kopien. */
+      /* Weiches Papier: Das Blatt wird beim Umblättern in schmale Streifen geteilt. Jeder knickt ein paar Grad weiter als
+         der vorige, so läuft die freie Kante voraus und das Blatt biegt sich. Die Streifen sind stumme Kopien und liegen
+         alle flach nebeneinander in einer 3D-Ebene (nicht ineinander verschachtelt – das zerlegt Chrome in Treppen).
+         Lage und Winkel jedes Streifens rechnet JS aus. */
       const seiteEins = blatt.querySelector('.seite-eins');
       const vorne = seiteEins.querySelector('.seite-eins__vorne');
       const N = innerWidth < 700 ? 6 : 9, KURVE = innerWidth < 700 ? 48 : 64;
-      let streifen = null;
-      const masse = () => seiteEins.style.setProperty('--bw', seiteEins.offsetWidth + 'px');
+      let streifen = null, sw = 0;
+      const masse = () => { sw = seiteEins.offsetWidth / N; seiteEins.style.setProperty('--bw', seiteEins.offsetWidth + 'px'); };
       seiteEins.style.setProperty('--n', N);
+      const flaeche = (k, art) => {
+        const f = document.createElement('div');
+        f.className = 'streifen streifen--' + art; f.setAttribute('aria-hidden', 'true'); f.inert = true; f.style.setProperty('--k', k);
+        seiteEins.append(f);
+        return f;
+      };
       const bauen = () => {
         streifen = [];
-        let eltern = seiteEins;
         for (let k = 1; k < N; k++) {
-          const s = document.createElement('div');
-          s.className = 'streifen'; s.setAttribute('aria-hidden', 'true'); s.inert = true; s.style.setProperty('--k', k);
-          const v = document.createElement('div'); v.className = 'streifen__vorne';
+          const v = flaeche(k, 'vorne');
           const kopie = vorne.cloneNode(true);
           kopie.querySelector('[data-umblaettern]')?.removeAttribute('data-umblaettern');
           kopie.querySelectorAll('.wort-akzent').forEach(a => a.classList.add('ist-gezogen'));
           const schatten = document.createElement('i'); schatten.className = 'streifen__schatten';
           v.append(kopie, schatten);
-          const h = document.createElement('div'); h.className = 'streifen__hinten';
-          s.append(v, h); eltern.append(s); eltern = s; streifen.push(s);
+          streifen.push([v, flaeche(k, 'hinten')]);
         }
       };
-      const summe = N * (N - 1) / 2;
+      const summe = N * (N - 1) / 2, grad = Math.PI / 180;
       const zeichnen = p => {
         blatt.style.setProperty('--p', p.toFixed(4));
         blatt.classList.toggle('ist-umgeblaettert', p > .995);
@@ -99,15 +103,17 @@
         if (biegt) {
           // Kante hebt sich zuerst (Spitze bei ~37 %), am Ende liegt das Blatt wieder glatt
           const bogen = KURVE * Math.sin(Math.PI * p ** .7);
-          let knick = 0, schattenAlt = 0;
-          streifen.forEach((s, i) => {
-            const w = -bogen * (i + 1) / summe;
-            knick += w;
-            const schatten = .5 * (1 - Math.cos(knick * Math.PI / 180));
-            s.style.transform = `rotateY(${w.toFixed(2)}deg)`;
-            s.style.setProperty('--a', schattenAlt.toFixed(3));
-            s.style.setProperty('--b', schatten.toFixed(3));
+          let knick = 0, x = sw, z = 0, schattenAlt = 0;
+          streifen.forEach(([v, h], i) => {
+            knick += bogen * (i + 1) / summe;
+            const schatten = .5 * (1 - Math.cos(knick * grad));
+            const lage = `translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${(-knick).toFixed(2)}deg)`;
+            v.style.transform = lage;
+            h.style.transform = `${lage} translateX(${sw.toFixed(2)}px) rotateY(180deg)`;
+            for (const f of [v, h]) { f.style.setProperty('--a', schattenAlt.toFixed(3)); f.style.setProperty('--b', schatten.toFixed(3)); }
             schattenAlt = schatten;
+            x += sw * Math.cos(knick * grad);
+            z += sw * Math.sin(knick * grad);
           });
         }
         if (p > .8 && akzentZwei && !akzentZwei.classList.contains('ist-gezogen')) akzentZwei.classList.add('ist-gezogen');
