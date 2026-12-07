@@ -799,3 +799,8 @@ p, li, summary { text-wrap: pretty; }
     repeating-linear-gradient(0deg, rgba(238, 241, 238, .05) 0 1px, transparent 1px 72px); }
 }
 @media (prefers-reduced-motion: reduce) { .seite-zwei::before { transform: none; } }
+
+/* Galerie: Vorher-Zeile unter „Die Webseite“ (Bilal, 2026-12-07) */
+.werk__vorher { display: flex; gap: .6rem; align-items: baseline; color: var(--grau-2); font-size: .88rem; line-height: 1.4; }
+.werk__vorher b { flex: none; padding: 2px 7px; border-radius: 5px; background: rgba(18, 26, 27, .07); color: var(--tinte); font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 700px) { .werk__vorher { font-size: .8rem; } }
