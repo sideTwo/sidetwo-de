@@ -919,3 +919,22 @@ p, li, summary { text-wrap: pretty; }
 @media (max-width: 520px) {
   .rechner__wahl { grid-template-columns: 1fr; }
 }
+
+/* Leistungen · Webseiten: neutrale Seite zwei statt Kundenseite (Bilal: kein bestimmtes Projekt zeigen) */
+.mock { display: flex; flex-direction: column; gap: 6%; padding: 4% 6% 5%; background: var(--karte); }
+.mock i { display: block; }
+.mock__kopf { display: flex; align-items: center; gap: 4%; height: 7%; }
+.mock__logo { width: 10%; height: 100%; border-radius: 6px; background: var(--tinte); }
+.mock__menue { display: flex; gap: 8%; width: 30%; height: 34%; margin-left: auto; }
+.mock__menue i { flex: 1; border-radius: 999px; background: var(--papier-2); }
+.mock__knopf { width: 15%; height: 100%; border-radius: 999px; background: var(--orange); }
+.mock__hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; flex: 1; min-height: 0; }
+.mock__text { display: flex; flex-direction: column; justify-content: center; gap: 6%; }
+.mock__h { width: 94%; height: 10%; border-radius: 6px; background: var(--tinte); }
+.mock__h--kurz { width: 62%; }
+.mock__z { width: 88%; height: 3.5%; border-radius: 999px; background: var(--linie); }
+.mock__z--kurz { width: 58%; }
+.mock__cta { width: 44%; height: 10%; margin-top: 5%; border-radius: 999px; background: var(--orange); }
+.mock__bild { border-radius: 12px; background: radial-gradient(circle at 72% 28%, rgba(238, 241, 238, .22), transparent 46%), linear-gradient(150deg, var(--petrol-2), var(--petrol) 55%, var(--nacht)); }
+.mock__karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; height: 20%; }
+.mock__karten i { border-radius: 10px; background: var(--papier-2); }
