@@ -938,3 +938,52 @@ p, li, summary { text-wrap: pretty; }
 .mock__bild { border-radius: 12px; background: radial-gradient(circle at 72% 28%, rgba(246, 178, 92, .55), transparent 50%), linear-gradient(150deg, #3C5A57, var(--petrol-2) 55%, var(--nacht)); box-shadow: inset 0 0 0 1px rgba(238, 241, 238, .12); }
 .mock__karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; height: 20%; }
 .mock__karten i { border-radius: 10px; background: rgba(238, 241, 238, .1); box-shadow: inset 0 0 0 1px rgba(238, 241, 238, .1); }
+
+/* Neutrale Seite baut sich live auf: Zeiger fährt mit, Teile entstehen nacheinander, danach schwebt das Fenster leicht */
+.mock { --los: 2s; }
+.mock__logo, .mock__knopf, .mock__cta { transform: scale(0); }
+.mock__menue i, .mock__h, .mock__z { transform: scaleX(0); transform-origin: 0 50%; }
+.mock__bild { position: relative; overflow: hidden; opacity: 0; transform: scale(.94); background: linear-gradient(150deg, #3C5A57, var(--petrol-2) 55%, var(--nacht)); }
+.mock__bild::after { content: ""; position: absolute; inset: -30%; background: radial-gradient(circle at 60% 40%, rgba(246, 178, 92, .55), transparent 38%); }
+.mock__karten i { opacity: 0; transform: translateY(35%); }
+.mock__weg { position: absolute; inset: 0; pointer-events: none; transform: translate(60%, 110%); }
+.mock__zeiger { display: block; width: clamp(14px, 1.6vw, 20px); height: auto; fill: var(--hell); stroke: var(--tinte); stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35)); }
+
+.spielt .mock__logo { animation: mock-pop .5s var(--ease) calc(var(--los) + .3s) forwards; }
+.spielt .mock__menue i { animation: bauen .35s var(--ease) calc(var(--los) + .65s) forwards; }
+.spielt .mock__menue i:nth-child(2) { animation-delay: calc(var(--los) + .75s); }
+.spielt .mock__menue i:nth-child(3) { animation-delay: calc(var(--los) + .85s); }
+.spielt .mock__knopf { animation: mock-pop .5s var(--ease) calc(var(--los) + .95s) forwards; }
+.spielt .mock__h { animation: bauen .5s steps(9, end) calc(var(--los) + 1.15s) forwards; }
+.spielt .mock__h--kurz { animation-delay: calc(var(--los) + 1.6s); }
+.spielt .mock__z { animation: bauen .4s var(--ease) calc(var(--los) + 1.75s) forwards; }
+.spielt .mock__z--kurz { animation-delay: calc(var(--los) + 1.85s); }
+.spielt .mock__cta { animation: mock-pop .5s var(--ease) calc(var(--los) + 2s) forwards; }
+.spielt .mock__bild { animation: mock-bild .8s var(--ease) calc(var(--los) + 2.3s) forwards; }
+.spielt .mock__bild::after { animation: mock-licht 9s ease-in-out calc(var(--los) + 2.3s) infinite alternate; }
+.spielt .mock__karten i { animation: mock-steigen .6s var(--ease) calc(var(--los) + 2.9s) forwards; }
+.spielt .mock__karten i:nth-child(2) { animation-delay: calc(var(--los) + 3s); }
+.spielt .mock__karten i:nth-child(3) { animation-delay: calc(var(--los) + 3.1s); }
+.spielt .mock__weg { animation: mock-weg 3.8s cubic-bezier(.45, 0, .25, 1) var(--los) forwards; }
+.spielt .demo-web__stempel { animation: stempel .6s var(--ease) 5.6s forwards; }
+.spielt .demo-web__fenster { animation: mock-schweben 6s ease-in-out 6.2s infinite alternate; }
+
+@keyframes mock-pop { 70% { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes mock-bild { to { opacity: 1; transform: scale(1); } }
+@keyframes mock-steigen { to { opacity: 1; transform: translateY(0); } }
+@keyframes mock-licht { from { transform: translate(-8%, 6%); } to { transform: translate(10%, -6%); } }
+@keyframes mock-schweben { from { transform: translateY(0) rotate(0); } to { transform: translateY(-10px) rotate(-.5deg); } }
+@keyframes mock-weg {
+  10% { transform: translate(9%, 8%); }
+  22% { transform: translate(72%, 7%); }
+  36% { transform: translate(30%, 30%); }
+  52% { transform: translate(16%, 52%); }
+  68% { transform: translate(74%, 44%); }
+  84% { transform: translate(48%, 84%); }
+  to { transform: translate(84%, 62%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mock *, .mock *::after, .demo-web__fenster { animation: none !important; }
+  .mock__logo, .mock__knopf, .mock__cta, .mock__menue i, .mock__h, .mock__z, .mock__bild, .mock__karten i { opacity: 1; transform: none; }
+  .mock__weg { display: none; }
+}
