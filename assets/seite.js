@@ -318,6 +318,7 @@
 
   /* Leistungen: Demo läuft einmal, sobald die Seite oben liegt */
   einmal(document.querySelectorAll('.demo'), el => el.classList.add('spielt'), { threshold: .55 });
+  einmal(document.querySelectorAll('.seo-bericht'), el => el.classList.add('spielt'), { threshold: .45 });
 
   /* Leistung Webseiten: Fenster und Handy kippen leicht mit der Maus (nur mit Maus, nur transform über --kx/--ky) */
   const kipp = document.querySelector('.demo-web');
